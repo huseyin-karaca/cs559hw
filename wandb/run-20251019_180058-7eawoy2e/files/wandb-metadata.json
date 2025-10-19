@@ -1,0 +1,33 @@
+{
+  "os":  "macOS-15.6.1-arm64-arm-64bit",
+  "python":  "CPython 3.11.8",
+  "startedAt":  "2025-10-19T15:00:58.212460Z",
+  "program":  "/Users/huseyinkaraca/Desktop/cs559hw/main.py",
+  "codePath":  "main.py",
+  "codePathLocal":  "main.py",
+  "email":  "samil.namli@bilkent.edu.tr",
+  "root":  "/Users/huseyinkaraca/Desktop/cs559hw",
+  "host":  "huseyin-mbp.local",
+  "executable":  "/opt/anaconda3/bin/python",
+  "cpu_count":  8,
+  "cpu_count_logical":  8,
+  "disk":  {
+    "/":  {
+      "total":  "494384795648",
+      "used":  "464914452480"
+    }
+  },
+  "memory":  {
+    "total":  "17179869184"
+  },
+  "apple":  {
+    "name":  "Apple M3",
+    "ecpuCores":  4,
+    "pcpuCores":  4,
+    "gpuCores":  10,
+    "memoryGb":  16,
+    "swapTotalBytes":  "9663676416",
+    "ramTotalBytes":  "17179869184"
+  },
+  "writerId":  "oobmhrisc35kycw11s9tvgnvjzt7vy0l"
+}

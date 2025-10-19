@@ -1,0 +1,7 @@
+tensorflow
+optuna
+numpy
+matplotlib
+scikit-learn
+mlflow
+wandb

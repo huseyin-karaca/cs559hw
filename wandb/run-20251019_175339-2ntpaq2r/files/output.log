@@ -1,0 +1,60 @@
+
+--- Starting Model Training ---
+[34m[1mwandb[39m[22m: [33mWARNING[39m Model: "Custom_CNN"
+[34m[1mwandb[39m[22m: [33mWARNING[39m ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+[34m[1mwandb[39m[22m: [33mWARNING[39m ┃ Layer (type)                         ┃ Output Shape                ┃         Param # ┃
+[34m[1mwandb[39m[22m: [33mWARNING[39m ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ conv2d (Conv2D)                      │ (None, 78, 78, 32)          │             896 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ batch_normalization                  │ (None, 78, 78, 32)          │             128 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ (BatchNormalization)                 │                             │                 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ max_pooling2d (MaxPooling2D)         │ (None, 39, 39, 32)          │               0 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ conv2d_1 (Conv2D)                    │ (None, 37, 37, 64)          │          18,496 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ batch_normalization_1                │ (None, 37, 37, 64)          │             256 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ (BatchNormalization)                 │                             │                 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ max_pooling2d_1 (MaxPooling2D)       │ (None, 18, 18, 64)          │               0 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ conv2d_2 (Conv2D)                    │ (None, 16, 16, 128)         │          73,856 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ batch_normalization_2                │ (None, 16, 16, 128)         │             512 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ (BatchNormalization)                 │                             │                 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ max_pooling2d_2 (MaxPooling2D)       │ (None, 8, 8, 128)           │               0 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ flatten (Flatten)                    │ (None, 8192)                │               0 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ dense (Dense)                        │ (None, 128)                 │       1,048,704 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ batch_normalization_3                │ (None, 128)                 │             512 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ (BatchNormalization)                 │                             │                 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ dropout (Dropout)                    │ (None, 128)                 │               0 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ dense_1 (Dense)                      │ (None, 64)                  │           8,256 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ batch_normalization_4                │ (None, 64)                  │             256 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ (BatchNormalization)                 │                             │                 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ dropout_1 (Dropout)                  │ (None, 64)                  │               0 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[39m[22m: [33mWARNING[39m │ dense_2 (Dense)                      │ (None, 1)                   │              65 │
+[34m[1mwandb[39m[22m: [33mWARNING[39m └──────────────────────────────────────┴─────────────────────────────┴─────────────────┘
+[34m[1mwandb[39m[22m: [33mWARNING[39m  Total params: 1,151,937 (4.39 MB)
+[34m[1mwandb[39m[22m: [33mWARNING[39m  Trainable params: 1,151,105 (4.39 MB)
+[34m[1mwandb[39m[22m: [33mWARNING[39m  Non-trainable params: 832 (3.25 KB)
+[34m[1mwandb[39m[22m: [33mWARNING
+Traceback (most recent call last):
+  File "/Users/huseyinkaraca/Desktop/cs559hw/main.py", line 145, in <module>
+    train_and_evaluate(experiment_params)
+  File "/Users/huseyinkaraca/Desktop/cs559hw/main.py", line 72, in train_and_evaluate
+    model.fit(
+  File "/opt/anaconda3/lib/python3.11/site-packages/keras/src/utils/traceback_utils.py", line 122, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "/opt/anaconda3/lib/python3.11/site-packages/wandb/integration/keras/keras.py", line 555, in set_model
+    self.model = model
+    ^^^^^^^^^^
+AttributeError: property 'model' of 'WandbCallback' object has no setter

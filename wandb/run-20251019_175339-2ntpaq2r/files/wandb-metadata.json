@@ -1,0 +1,31 @@
+{
+    "os": "macOS-15.6.1-arm64-arm-64bit",
+    "python": "3.11.8",
+    "heartbeatAt": "2025-10-19T14:53:40.577139",
+    "startedAt": "2025-10-19T14:53:39.397677",
+    "docker": null,
+    "cuda": null,
+    "args": [],
+    "state": "running",
+    "program": "/Users/huseyinkaraca/Desktop/cs559hw/main.py",
+    "codePathLocal": "main.py",
+    "codePath": "main.py",
+    "host": "huseyin-mbp.local",
+    "username": "huseyinkaraca",
+    "executable": "/opt/anaconda3/bin/python",
+    "cpu_count": 8,
+    "cpu_count_logical": 8,
+    "disk": {
+        "/": {
+            "total": 460.4317207336426,
+            "used": 432.7590675354004
+        }
+    },
+    "gpuapple": {
+        "type": "arm",
+        "vendor": "Apple"
+    },
+    "memory": {
+        "total": 16.0
+    }
+}

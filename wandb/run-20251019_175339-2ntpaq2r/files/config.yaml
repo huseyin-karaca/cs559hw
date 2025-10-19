@@ -1,0 +1,86 @@
+wandb_version: 1
+
+model_architecture:
+  desc: null
+  value: Custom_CNN
+num_conv_layers:
+  desc: null
+  value: 3
+filters_0:
+  desc: null
+  value: 32
+filters_1:
+  desc: null
+  value: 64
+filters_2:
+  desc: null
+  value: 128
+num_dense_layers:
+  desc: null
+  value: 2
+dense_units_0:
+  desc: null
+  value: 128
+dense_units_1:
+  desc: null
+  value: 64
+loss_function:
+  desc: null
+  value: mean_absolute_error
+initializer:
+  desc: null
+  value: glorot_uniform
+use_batch_norm:
+  desc: null
+  value: true
+l2_reg:
+  desc: null
+  value: 0.0001
+dropout_rate:
+  desc: null
+  value: 0.3
+learning_rate:
+  desc: null
+  value: 0.001
+batch_size:
+  desc: null
+  value: 32
+epochs:
+  desc: null
+  value: 50
+early_stopping_patience:
+  desc: null
+  value: 5
+_wandb:
+  desc: null
+  value:
+    python_version: 3.11.8
+    cli_version: 0.16.5
+    framework: keras
+    is_jupyter_run: false
+    is_kaggle_kernel: false
+    start_time: 1760885619.0
+    t:
+      1:
+      - 2
+      - 3
+      - 55
+      - 105
+      2:
+      - 2
+      - 3
+      - 55
+      - 105
+      3:
+      - 3
+      - 8
+      - 13
+      - 15
+      - 16
+      - 23
+      4: 3.11.8
+      5: 0.16.5
+      8:
+      - 4
+      - 5
+      13: darwin-arm64
