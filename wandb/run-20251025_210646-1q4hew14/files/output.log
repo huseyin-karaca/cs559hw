@@ -1,0 +1,188 @@
+[34m[1mwandb[0m: [33mWARNING[0m Model: "Custom_CNN"
+[34m[1mwandb[0m: [33mWARNING[0m ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+[34m[1mwandb[0m: [33mWARNING[0m ┃ Layer (type)                         ┃ Output Shape                ┃         Param # ┃
+[34m[1mwandb[0m: [33mWARNING[0m ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+[34m[1mwandb[0m: [33mWARNING[0m │ conv2d (Conv2D)                      │ (None, 78, 78, 32)          │             896 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ batch_normalization                  │ (None, 78, 78, 32)          │             128 │
+[34m[1mwandb[0m: [33mWARNING[0m │ (BatchNormalization)                 │                             │                 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ max_pooling2d (MaxPooling2D)         │ (None, 39, 39, 32)          │               0 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ conv2d_1 (Conv2D)                    │ (None, 37, 37, 64)          │          18,496 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ batch_normalization_1                │ (None, 37, 37, 64)          │             256 │
+[34m[1mwandb[0m: [33mWARNING[0m │ (BatchNormalization)                 │                             │                 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ max_pooling2d_1 (MaxPooling2D)       │ (None, 18, 18, 64)          │               0 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ conv2d_2 (Conv2D)                    │ (None, 16, 16, 32)          │          18,464 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ batch_normalization_2                │ (None, 16, 16, 32)          │             128 │
+[34m[1mwandb[0m: [33mWARNING[0m │ (BatchNormalization)                 │                             │                 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ max_pooling2d_2 (MaxPooling2D)       │ (None, 8, 8, 32)            │               0 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ conv2d_3 (Conv2D)                    │ (None, 6, 6, 32)            │           9,248 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ batch_normalization_3                │ (None, 6, 6, 32)            │             128 │
+[34m[1mwandb[0m: [33mWARNING[0m │ (BatchNormalization)                 │                             │                 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ max_pooling2d_3 (MaxPooling2D)       │ (None, 3, 3, 32)            │               0 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ flatten (Flatten)                    │ (None, 288)                 │               0 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ dense (Dense)                        │ (None, 128)                 │          36,992 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ batch_normalization_4                │ (None, 128)                 │             512 │
+[34m[1mwandb[0m: [33mWARNING[0m │ (BatchNormalization)                 │                             │                 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ dropout (Dropout)                    │ (None, 128)                 │               0 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ dense_1 (Dense)                      │ (None, 1)                   │             129 │
+[34m[1mwandb[0m: [33mWARNING[0m └──────────────────────────────────────┴─────────────────────────────┴─────────────────┘
+[34m[1mwandb[0m: [33mWARNING[0m  Total params: 85,377 (333.50 KB)
+[34m[1mwandb[0m: [33mWARNING[0m  Trainable params: 84,801 (331.25 KB)
+[34m[1mwandb[0m: [33mWARNING[0m  Non-trainable params: 576 (2.25 KB)
+[34m[1mwandb[0m: [33mWARNING[0m
+
+--- Starting Model Training ---
+Epoch 1/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m16s[0m 38ms/step - loss: 11.0444 - mae: 2.7390 - val_loss: 5.3241 - val_mae: 1.7310
+Epoch 2/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 6ms/step - loss: 3.9420 - mae: 1.5617 - val_loss: 4.4903 - val_mae: 1.6523
+Epoch 3/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 6ms/step - loss: 3.1444 - mae: 1.3899 - val_loss: 10.1340 - val_mae: 2.0463
+Epoch 4/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 6ms/step - loss: 2.8249 - mae: 1.3137 - val_loss: 1.9617 - val_mae: 1.0963
+Epoch 5/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 6ms/step - loss: 2.5594 - mae: 1.2508 - val_loss: 1.8962 - val_mae: 1.0812
+Epoch 6/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 6ms/step - loss: 2.2872 - mae: 1.1866 - val_loss: 1.8400 - val_mae: 1.0629
+Epoch 7/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 6ms/step - loss: 2.0373 - mae: 1.1163 - val_loss: 2.2730 - val_mae: 1.1294
+Epoch 8/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 6ms/step - loss: 1.9490 - mae: 1.0893 - val_loss: 1.7463 - val_mae: 1.0141
+Epoch 9/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 6ms/step - loss: 1.8401 - mae: 1.0553 - val_loss: 3.0136 - val_mae: 1.3174
+Epoch 10/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 6ms/step - loss: 1.7614 - mae: 1.0422 - val_loss: 1.7467 - val_mae: 1.0342
+Epoch 11/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 6ms/step - loss: 1.7254 - mae: 1.0261 - val_loss: 2.3904 - val_mae: 1.1596
+Epoch 12/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 6ms/step - loss: 1.5182 - mae: 0.9533 - val_loss: 1.7727 - val_mae: 1.0088
+Epoch 13/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 6ms/step - loss: 1.5726 - mae: 0.9801 - val_loss: 1.8708 - val_mae: 1.0544
+Epoch 14/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 6ms/step - loss: 1.4661 - mae: 0.9457 - val_loss: 1.6445 - val_mae: 0.9830
+Epoch 15/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 5ms/step - loss: 1.3567 - mae: 0.9089 - val_loss: 1.8966 - val_mae: 1.0545
+Epoch 16/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 5ms/step - loss: 1.2959 - mae: 0.8864 - val_loss: 1.5937 - val_mae: 0.9672
+Epoch 17/50
+[1m191/223[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 4ms/step - loss: 1.3286 - mae: 0.8893
+[33m[W 2025-10-25 21:07:31,680][0m Trial 0 failed with parameters: {'model_architecture': 'Custom_CNN', 'learning_rate': 0.001, 'batch_size': 16, 'loss_function': 'mean_squared_error', 'num_dense_layers': 1, 'dropout_rate': 0.39073954345142625, 'initializer': 'glorot_uniform', 'use_batch_norm': True, 'l2_reg': 8.181043044512917e-05, 'num_conv_layers': 4, 'filters_0': 32, 'filters_1': 64, 'filters_2': 32, 'filters_3': 32, 'dense_units_0': 128} because of the following error: KeyboardInterrupt().[0m
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/main.py", line 143, in objective
+    return train_and_evaluate(params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/main.py", line 73, in train_and_evaluate
+    model.fit(
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/utils/traceback_utils.py", line 117, in error_handler
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/backend/tensorflow/trainer.py", line 377, in fit
+    logs = self.train_function(iterator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/backend/tensorflow/trainer.py", line 220, in function
+    opt_outputs = multi_step_on_iterator(iterator)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/util/traceback_utils.py", line 150, in error_handler
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/polymorphic_function/polymorphic_function.py", line 833, in __call__
+    result = self._call(*args, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/polymorphic_function/polymorphic_function.py", line 878, in _call
+    results = tracing_compilation.call_function(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/polymorphic_function/tracing_compilation.py", line 139, in call_function
+    return function._call_flat(  # pylint: disable=protected-access
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/polymorphic_function/concrete_function.py", line 1322, in _call_flat
+    return self._inference_function.call_preflattened(args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/polymorphic_function/atomic_function.py", line 216, in call_preflattened
+    flat_outputs = self.call_flat(*args)
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/polymorphic_function/atomic_function.py", line 251, in call_flat
+    outputs = self._bound_context.call_function(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/context.py", line 1688, in call_function
+    outputs = execute.execute(
+              ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/execute.py", line 53, in quick_execute
+    tensors = pywrap_tfe.TFE_Py_Execute(ctx._handle, device_name, op_name,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+[33m[W 2025-10-25 21:07:31,687][0m Trial 0 failed with value None.[0m
+Traceback (most recent call last):
+  File "/workspace/deeplearning/cs559hw/main.py", line 146, in <module>
+    study.optimize(objective, n_trials=50)
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/main.py", line 143, in objective
+    return train_and_evaluate(params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/main.py", line 73, in train_and_evaluate
+    model.fit(
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/utils/traceback_utils.py", line 117, in error_handler
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/backend/tensorflow/trainer.py", line 377, in fit
+    logs = self.train_function(iterator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/backend/tensorflow/trainer.py", line 220, in function
+    opt_outputs = multi_step_on_iterator(iterator)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/util/traceback_utils.py", line 150, in error_handler
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/polymorphic_function/polymorphic_function.py", line 833, in __call__
+    result = self._call(*args, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/polymorphic_function/polymorphic_function.py", line 878, in _call
+    results = tracing_compilation.call_function(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/polymorphic_function/tracing_compilation.py", line 139, in call_function
+    return function._call_flat(  # pylint: disable=protected-access
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/polymorphic_function/concrete_function.py", line 1322, in _call_flat
+    return self._inference_function.call_preflattened(args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/polymorphic_function/atomic_function.py", line 216, in call_preflattened
+    flat_outputs = self.call_flat(*args)
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/polymorphic_function/atomic_function.py", line 251, in call_flat
+    outputs = self._bound_context.call_function(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/context.py", line 1688, in call_function
+    outputs = execute.execute(
+              ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/eager/execute.py", line 53, in quick_execute
+    tensors = pywrap_tfe.TFE_Py_Execute(ctx._handle, device_name, op_name,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

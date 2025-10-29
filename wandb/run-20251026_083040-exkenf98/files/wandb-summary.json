@@ -1,0 +1,1 @@
+{"epoch/val_loss":0.5394251346588135,"epoch/epoch":31,"test_mae":0.8620151281356812,"_wandb":{"runtime":66},"_runtime":66,"epoch/learning_rate":9.999999747378752e-05,"epoch/mae":0.7800321578979492,"test_loss":0.49278295040130615,"_timestamp":1.7614675076084533e+09,"epoch/val_mae":0.9199178814888,"epoch/loss":0.418266624212265,"_step":32}

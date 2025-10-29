@@ -1,0 +1,23 @@
+2025-10-29 10:56:30,244 INFO    MainThread:834 [wandb_setup.py:_flush():81] Current SDK version is 0.22.3
+2025-10-29 10:56:30,244 INFO    MainThread:834 [wandb_setup.py:_flush():81] Configure stats pid to 834
+2025-10-29 10:56:30,245 INFO    MainThread:834 [wandb_setup.py:_flush():81] Loading settings from /root/.config/wandb/settings
+2025-10-29 10:56:30,245 INFO    MainThread:834 [wandb_setup.py:_flush():81] Loading settings from /workspace/deeplearning/cs559hw/wandb/settings
+2025-10-29 10:56:30,245 INFO    MainThread:834 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2025-10-29 10:56:30,246 INFO    MainThread:834 [wandb_init.py:setup_run_log_directory():706] Logging user logs to /workspace/deeplearning/cs559hw/wandb/run-20251029_105630-w4tvm2d1/logs/debug.log
+2025-10-29 10:56:30,247 INFO    MainThread:834 [wandb_init.py:setup_run_log_directory():707] Logging internal logs to /workspace/deeplearning/cs559hw/wandb/run-20251029_105630-w4tvm2d1/logs/debug-internal.log
+2025-10-29 10:56:30,247 INFO    MainThread:834 [wandb_init.py:init():833] calling init triggers
+2025-10-29 10:56:30,248 INFO    MainThread:834 [wandb_init.py:init():838] wandb.init called with sweep_config: {}
+config: {'model_architecture': 'Custom_CNN', 'learning_rate': 0.0001, 'batch_size': 16, 'loss_function': 'mean_absolute_error', 'num_dense_layers': 1, 'dropout_rate': 0.3, 'epochs': 50, 'early_stopping_patience': 8, 'initializer': 'glorot_uniform', 'use_batch_norm': True, 'l2_reg': 1e-06, 'num_conv_layers': 3, 'filters_0': 128, 'filters_1': 32, 'filters_2': 64, 'dense_units_0': 64, '_wandb': {}}
+2025-10-29 10:56:30,248 INFO    MainThread:834 [wandb_init.py:init():881] starting backend
+2025-10-29 10:56:30,457 INFO    MainThread:834 [wandb_init.py:init():884] sending inform_init request
+2025-10-29 10:56:30,468 INFO    MainThread:834 [wandb_init.py:init():892] backend started and connected
+2025-10-29 10:56:30,471 INFO    MainThread:834 [wandb_init.py:init():962] updated telemetry
+2025-10-29 10:56:30,751 INFO    MainThread:834 [wandb_init.py:init():986] communicating run to backend with 90.0 second timeout
+2025-10-29 10:56:31,120 INFO    MainThread:834 [wandb_init.py:init():1033] starting run threads in backend
+2025-10-29 10:56:31,267 INFO    MainThread:834 [wandb_run.py:_console_start():2506] atexit reg
+2025-10-29 10:56:31,268 INFO    MainThread:834 [wandb_run.py:_redirect():2354] redirect: wrap_raw
+2025-10-29 10:56:31,268 INFO    MainThread:834 [wandb_run.py:_redirect():2423] Wrapping output streams.
+2025-10-29 10:56:31,269 INFO    MainThread:834 [wandb_run.py:_redirect():2446] Redirects installed.
+2025-10-29 10:56:31,272 INFO    MainThread:834 [wandb_init.py:init():1073] run started, returning control to user process
+2025-10-29 10:56:55,902 INFO    wandb-AsyncioManager-main:834 [service_client.py:_forward_responses():80] Reached EOF.
+2025-10-29 10:56:55,906 INFO    wandb-AsyncioManager-main:834 [mailbox.py:close():137] Closing mailbox, abandoning 1 handles.

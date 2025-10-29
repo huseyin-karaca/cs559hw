@@ -1,0 +1,16 @@
+2025-10-25 21:20:39,452 INFO    MainThread:22972 [wandb_init.py:setup_run_log_directory():705] Logging user logs to /workspace/deeplearning/cs559hw/wandb/run-20251025_212039-hh3rng61/logs/debug.log
+2025-10-25 21:20:39,453 INFO    MainThread:22972 [wandb_init.py:setup_run_log_directory():706] Logging internal logs to /workspace/deeplearning/cs559hw/wandb/run-20251025_212039-hh3rng61/logs/debug-internal.log
+2025-10-25 21:20:39,453 INFO    MainThread:22972 [wandb_init.py:init():832] calling init triggers
+2025-10-25 21:20:39,453 INFO    MainThread:22972 [wandb_init.py:init():837] wandb.init called with sweep_config: {}
+config: {'model_architecture': 'EfficientNetB0', 'learning_rate': 0.001, 'batch_size': 16, 'loss_function': 'mean_absolute_error', 'num_dense_layers': 1, 'dropout_rate': 0.5583836060428067, 'epochs': 50, 'early_stopping_patience': 5, 'dense_units_0': 512, '_wandb': {}}
+2025-10-25 21:20:39,454 INFO    MainThread:22972 [wandb_init.py:init():880] starting backend
+2025-10-25 21:20:39,454 INFO    MainThread:22972 [wandb_init.py:init():883] sending inform_init request
+2025-10-25 21:20:39,460 INFO    MainThread:22972 [wandb_init.py:init():891] backend started and connected
+2025-10-25 21:20:39,463 INFO    MainThread:22972 [wandb_init.py:init():961] updated telemetry
+2025-10-25 21:20:39,517 INFO    MainThread:22972 [wandb_init.py:init():985] communicating run to backend with 90.0 second timeout
+2025-10-25 21:20:40,028 INFO    MainThread:22972 [wandb_init.py:init():1036] starting run threads in backend
+2025-10-25 21:20:40,171 INFO    MainThread:22972 [wandb_run.py:_console_start():2509] atexit reg
+2025-10-25 21:20:40,172 INFO    MainThread:22972 [wandb_run.py:_redirect():2357] redirect: wrap_raw
+2025-10-25 21:20:40,172 INFO    MainThread:22972 [wandb_run.py:_redirect():2426] Wrapping output streams.
+2025-10-25 21:20:40,173 INFO    MainThread:22972 [wandb_run.py:_redirect():2449] Redirects installed.
+2025-10-25 21:20:40,175 INFO    MainThread:22972 [wandb_init.py:init():1076] run started, returning control to user process

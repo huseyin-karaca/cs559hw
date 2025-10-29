@@ -1,0 +1,12 @@
+{"time":"2025-10-26T02:16:50.915966353Z","level":"INFO","msg":"stream: starting","core version":"0.22.2"}
+{"time":"2025-10-26T02:16:51.243203296Z","level":"INFO","msg":"stream: created new stream","id":"degaupa3"}
+{"time":"2025-10-26T02:16:51.243768138Z","level":"INFO","msg":"handler: started","stream_id":"degaupa3"}
+{"time":"2025-10-26T02:16:51.249593395Z","level":"INFO","msg":"stream: started","id":"degaupa3"}
+{"time":"2025-10-26T02:16:51.249651775Z","level":"INFO","msg":"writer: started","stream_id":"degaupa3"}
+{"time":"2025-10-26T02:16:51.249706765Z","level":"INFO","msg":"sender: started","stream_id":"degaupa3"}
+{"time":"2025-10-26T02:17:51.536440685Z","level":"INFO","msg":"handler: operation stats","stats":{"operations":[{"desc":"updating run metadata","runtime_seconds":0.00360435}],"total_operations":1}}
+{"time":"2025-10-26T02:17:52.455790082Z","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-10-26T02:17:52.627444757Z","level":"INFO","msg":"stream: closing","id":"degaupa3"}
+{"time":"2025-10-26T02:17:52.627925048Z","level":"INFO","msg":"handler: closed","stream_id":"degaupa3"}
+{"time":"2025-10-26T02:17:52.63174688Z","level":"INFO","msg":"sender: closed","stream_id":"degaupa3"}
+{"time":"2025-10-26T02:17:52.632113111Z","level":"INFO","msg":"stream: closed","id":"degaupa3"}

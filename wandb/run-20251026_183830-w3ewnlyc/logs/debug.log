@@ -1,0 +1,21 @@
+2025-10-26 18:38:30,088 INFO    MainThread:699 [wandb_init.py:setup_run_log_directory():705] Logging user logs to /workspace/deeplearning/cs559hw/wandb/run-20251026_183830-w3ewnlyc/logs/debug.log
+2025-10-26 18:38:30,089 INFO    MainThread:699 [wandb_init.py:setup_run_log_directory():706] Logging internal logs to /workspace/deeplearning/cs559hw/wandb/run-20251026_183830-w3ewnlyc/logs/debug-internal.log
+2025-10-26 18:38:30,090 INFO    MainThread:699 [wandb_init.py:init():832] calling init triggers
+2025-10-26 18:38:30,090 INFO    MainThread:699 [wandb_init.py:init():837] wandb.init called with sweep_config: {}
+config: {'model_architecture': 'Custom_CNN', 'learning_rate': 0.0001, 'batch_size': 16, 'loss_function': 'mean_absolute_error', 'num_dense_layers': 1, 'dropout_rate': 0.5083203139504072, 'epochs': 50, 'early_stopping_patience': 5, 'initializer': 'glorot_uniform', 'use_batch_norm': False, 'l2_reg': 6.429716847712639e-05, 'num_conv_layers': 4, 'filters_0': 128, 'filters_1': 128, 'filters_2': 32, 'filters_3': 64, 'dense_units_0': 256, '_wandb': {}}
+2025-10-26 18:38:30,090 INFO    MainThread:699 [wandb_init.py:init():880] starting backend
+2025-10-26 18:38:30,091 INFO    MainThread:699 [wandb_init.py:init():883] sending inform_init request
+2025-10-26 18:38:30,096 INFO    MainThread:699 [wandb_init.py:init():891] backend started and connected
+2025-10-26 18:38:30,100 INFO    MainThread:699 [wandb_init.py:init():961] updated telemetry
+2025-10-26 18:38:30,153 INFO    MainThread:699 [wandb_init.py:init():985] communicating run to backend with 90.0 second timeout
+2025-10-26 18:38:30,730 INFO    MainThread:699 [wandb_init.py:init():1036] starting run threads in backend
+2025-10-26 18:38:30,887 INFO    MainThread:699 [wandb_run.py:_console_start():2509] atexit reg
+2025-10-26 18:38:30,888 INFO    MainThread:699 [wandb_run.py:_redirect():2357] redirect: wrap_raw
+2025-10-26 18:38:30,889 INFO    MainThread:699 [wandb_run.py:_redirect():2426] Wrapping output streams.
+2025-10-26 18:38:30,890 INFO    MainThread:699 [wandb_run.py:_redirect():2449] Redirects installed.
+2025-10-26 18:38:30,891 INFO    MainThread:699 [wandb_init.py:init():1076] run started, returning control to user process
+2025-10-26 18:39:56,724 INFO    MainThread:699 [wandb_run.py:_finish():2275] finishing run samil-namli-bilkent-niversitesi/facial-attractiveness-trainingsv2-cs559/w3ewnlyc
+2025-10-26 18:39:56,725 INFO    MainThread:699 [wandb_run.py:_atexit_cleanup():2474] got exitcode: 0
+2025-10-26 18:39:56,726 INFO    MainThread:699 [wandb_run.py:_restore():2456] restore
+2025-10-26 18:39:56,727 INFO    MainThread:699 [wandb_run.py:_restore():2462] restore done
+2025-10-26 18:39:57,852 INFO    MainThread:699 [wandb_run.py:_footer_sync_info():3872] logging synced files

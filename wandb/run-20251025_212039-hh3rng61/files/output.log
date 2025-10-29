@@ -1,0 +1,67 @@
+Downloading data from https://storage.googleapis.com/keras-applications/efficientnetb0_notop.h5
+[1m16705208/16705208[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 0us/step
+[33m[W 2025-10-25 21:20:43,329][0m Trial 8 failed with parameters: {'model_architecture': 'EfficientNetB0', 'learning_rate': 0.001, 'batch_size': 16, 'loss_function': 'mean_absolute_error', 'num_dense_layers': 1, 'dropout_rate': 0.5583836060428067, 'dense_units_0': 512} because of the following error: ValueError('Shape mismatch in layer #1 (named stem_conv)for weight stem_conv/kernel. Weight expects shape (3, 3, 1, 32). Received saved weight with shape (3, 3, 3, 32)').[0m
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/main.py", line 143, in objective
+    return train_and_evaluate(params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/main.py", line 56, in train_and_evaluate
+    model = create_model(params)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/model.py", line 88, in create_model
+    model = create_transfer_model(params)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/model.py", line 61, in create_transfer_model
+    base_model = BaseClass(weights='imagenet', include_top=False, input_shape=(80, 80, 3))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/applications/efficientnet.py", line 571, in EfficientNetB0
+    return EfficientNet(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/applications/efficientnet.py", line 434, in EfficientNet
+    model.load_weights(weights_path)
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/utils/traceback_utils.py", line 122, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/legacy/saving/legacy_h5_format.py", line 452, in _set_weights
+    raise ValueError(
+ValueError: Shape mismatch in layer #1 (named stem_conv)for weight stem_conv/kernel. Weight expects shape (3, 3, 1, 32). Received saved weight with shape (3, 3, 3, 32)
+[33m[W 2025-10-25 21:20:43,336][0m Trial 8 failed with value None.[0m
+Traceback (most recent call last):
+  File "/workspace/deeplearning/cs559hw/main.py", line 146, in <module>
+    study.optimize(objective, n_trials=50)
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/main.py", line 143, in objective
+    return train_and_evaluate(params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/main.py", line 56, in train_and_evaluate
+    model = create_model(params)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/model.py", line 88, in create_model
+    model = create_transfer_model(params)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/model.py", line 61, in create_transfer_model
+    base_model = BaseClass(weights='imagenet', include_top=False, input_shape=(80, 80, 3))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/applications/efficientnet.py", line 571, in EfficientNetB0
+    return EfficientNet(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/applications/efficientnet.py", line 434, in EfficientNet
+    model.load_weights(weights_path)
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/utils/traceback_utils.py", line 122, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/legacy/saving/legacy_h5_format.py", line 452, in _set_weights
+    raise ValueError(
+ValueError: Shape mismatch in layer #1 (named stem_conv)for weight stem_conv/kernel. Weight expects shape (3, 3, 1, 32). Received saved weight with shape (3, 3, 3, 32)

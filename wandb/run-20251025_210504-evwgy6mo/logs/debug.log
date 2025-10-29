@@ -1,0 +1,23 @@
+2025-10-25 21:05:04,334 INFO    MainThread:1427 [wandb_setup.py:_flush():81] Current SDK version is 0.22.2
+2025-10-25 21:05:04,335 INFO    MainThread:1427 [wandb_setup.py:_flush():81] Configure stats pid to 1427
+2025-10-25 21:05:04,335 INFO    MainThread:1427 [wandb_setup.py:_flush():81] Loading settings from /root/.config/wandb/settings
+2025-10-25 21:05:04,335 INFO    MainThread:1427 [wandb_setup.py:_flush():81] Loading settings from /workspace/deeplearning/cs559hw/wandb/settings
+2025-10-25 21:05:04,336 INFO    MainThread:1427 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2025-10-25 21:05:04,336 INFO    MainThread:1427 [wandb_init.py:setup_run_log_directory():705] Logging user logs to /workspace/deeplearning/cs559hw/wandb/run-20251025_210504-evwgy6mo/logs/debug.log
+2025-10-25 21:05:04,337 INFO    MainThread:1427 [wandb_init.py:setup_run_log_directory():706] Logging internal logs to /workspace/deeplearning/cs559hw/wandb/run-20251025_210504-evwgy6mo/logs/debug-internal.log
+2025-10-25 21:05:04,337 INFO    MainThread:1427 [wandb_init.py:init():832] calling init triggers
+2025-10-25 21:05:04,337 INFO    MainThread:1427 [wandb_init.py:init():837] wandb.init called with sweep_config: {}
+config: {'model_architecture': 'MobileNetV2', 'learning_rate': 0.001, 'batch_size': 32, 'loss_function': 'tf.keras.losses.Huber(delta=1.0)', 'num_dense_layers': 1, 'dropout_rate': 0.1972844016376987, 'epochs': 50, 'early_stopping_patience': 5, 'dense_units_0': 128, '_wandb': {}}
+2025-10-25 21:05:04,337 INFO    MainThread:1427 [wandb_init.py:init():880] starting backend
+2025-10-25 21:05:04,546 INFO    MainThread:1427 [wandb_init.py:init():883] sending inform_init request
+2025-10-25 21:05:04,552 INFO    MainThread:1427 [wandb_init.py:init():891] backend started and connected
+2025-10-25 21:05:04,555 INFO    MainThread:1427 [wandb_init.py:init():961] updated telemetry
+2025-10-25 21:05:04,591 INFO    MainThread:1427 [wandb_init.py:init():985] communicating run to backend with 90.0 second timeout
+2025-10-25 21:05:05,193 INFO    MainThread:1427 [wandb_init.py:init():1036] starting run threads in backend
+2025-10-25 21:05:05,309 INFO    MainThread:1427 [wandb_run.py:_console_start():2509] atexit reg
+2025-10-25 21:05:05,309 INFO    MainThread:1427 [wandb_run.py:_redirect():2357] redirect: wrap_raw
+2025-10-25 21:05:05,310 INFO    MainThread:1427 [wandb_run.py:_redirect():2426] Wrapping output streams.
+2025-10-25 21:05:05,311 INFO    MainThread:1427 [wandb_run.py:_redirect():2449] Redirects installed.
+2025-10-25 21:05:05,313 INFO    MainThread:1427 [wandb_init.py:init():1076] run started, returning control to user process
+2025-10-25 21:05:10,672 INFO    wandb-AsyncioManager-main:1427 [service_client.py:_forward_responses():80] Reached EOF.
+2025-10-25 21:05:10,672 INFO    wandb-AsyncioManager-main:1427 [mailbox.py:close():137] Closing mailbox, abandoning 1 handles.

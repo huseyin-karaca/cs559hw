@@ -1,0 +1,101 @@
+_wandb:
+    value:
+        cli_version: 0.22.2
+        e:
+            y8qdr74bwje8a52g2m5ef90e9d0zgsnl:
+                codePath: main.py
+                codePathLocal: main.py
+                cpu_count: 128
+                cpu_count_logical: 256
+                cudaVersion: "12.8"
+                disk:
+                    /:
+                        total: "32212254720"
+                        used: "2473140224"
+                email: samil.namli@bilkent.edu.tr
+                executable: /usr/local/bin/python
+                git:
+                    commit: 519dd6a0c72f9613e1618eb1917b058e5c28711f
+                    remote: https://github.com/huseyin-karaca/cs559hw.git
+                gpu: NVIDIA GeForce RTX 3090
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Ampere
+                      cudaCores: 10496
+                      memoryTotal: "25769803776"
+                      name: NVIDIA GeForce RTX 3090
+                      uuid: GPU-7b2493ff-292e-18c5-7362-0699e9994f3c
+                host: 613c7d1c5843
+                memory:
+                    total: "1081950433280"
+                os: Linux-6.8.0-85-generic-x86_64-with-glibc2.39
+                program: /workspace/deeplearning/cs559hw/main.py
+                python: CPython 3.12.3
+                root: /workspace/deeplearning/cs559hw
+                startedAt: "2025-10-26T00:45:39.963467Z"
+                writerId: y8qdr74bwje8a52g2m5ef90e9d0zgsnl
+        m:
+            - "1": epoch/epoch
+              "6":
+                - 3
+              "7": []
+            - "2": epoch/*
+              "5": 1
+              "6":
+                - 1
+              "7": []
+        python_version: 3.12.3
+        t:
+            "1":
+                - 2
+                - 3
+                - 35
+            "2":
+                - 2
+                - 3
+                - 35
+            "3":
+                - 2
+                - 7
+                - 13
+                - 15
+                - 16
+                - 38
+            "4": 3.12.3
+            "5": 0.22.2
+            "10":
+                - 20
+            "12": 0.22.2
+            "13": linux-x86_64
+batch_size:
+    value: 16
+dense_units_0:
+    value: 256
+dense_units_1:
+    value: 64
+dropout_rate:
+    value: 0.04736388662751811
+early_stopping_patience:
+    value: 5
+epochs:
+    value: 250
+filters_0:
+    value: 64
+filters_1:
+    value: 128
+initializer:
+    value: glorot_uniform
+l2_reg:
+    value: 0.0001334534120045407
+learning_rate:
+    value: 1e-05
+loss_function:
+    value: mean_squared_error
+model_architecture:
+    value: Custom_CNN
+num_conv_layers:
+    value: 2
+num_dense_layers:
+    value: 2
+use_batch_norm:
+    value: false

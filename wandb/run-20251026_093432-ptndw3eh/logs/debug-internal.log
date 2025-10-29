@@ -1,0 +1,13 @@
+{"time":"2025-10-26T09:34:32.58203669Z","level":"INFO","msg":"stream: starting","core version":"0.22.2"}
+{"time":"2025-10-26T09:34:32.868878279Z","level":"INFO","msg":"stream: created new stream","id":"ptndw3eh"}
+{"time":"2025-10-26T09:34:32.86911559Z","level":"INFO","msg":"handler: started","stream_id":"ptndw3eh"}
+{"time":"2025-10-26T09:34:32.874212508Z","level":"INFO","msg":"stream: started","id":"ptndw3eh"}
+{"time":"2025-10-26T09:34:32.874227298Z","level":"INFO","msg":"writer: started","stream_id":"ptndw3eh"}
+{"time":"2025-10-26T09:34:32.874238758Z","level":"INFO","msg":"sender: started","stream_id":"ptndw3eh"}
+{"time":"2025-10-26T09:34:33.412308478Z","level":"ERROR","msg":"file transfer: upload: failed to upload: 400 Bad Request","task":"DefaultUploadTask{FileKind: 1, Path: /workspace/deeplearning/cs559hw/wandb/run-20251026_093432-ptndw3eh/files/wandb-metadata.json, Name: wandb-metadata.json, Url: https://storage.googleapis.com/wandb-production.appspot.com/samil-namli-bilkent-niversitesi/facial-attractiveness-cs559/ptndw3eh/wandb-metadata.json?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=gorilla-files-url-signer-man%40wandb-production.iam.gserviceaccount.com%2F20251026%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20251026T093433Z&X-Goog-Expires=86399&X-Goog-Signature=9ba78eb91a55b61a9cd8f365114449d435b44c806a46ca576b209d835bcfe82a8438d8fe1379bbd00b81eab5f7d5db98528c8e09718d99d42c59e07cf0a1e726fd2f7de836f926fa08fd44ec27a8f4fb73f4ad11caf51f3e5f768c4ee9be14e77fe54ee3bf8a214c535c6b4f5fde9f2860061d9ed07ca3b6c70c5e475b8288e25d25f51f0bccb4dcb343cd63edd4e73d38d91904579a9999f75c977467c64f8b1cea070507507b9bc65854b95af7174034f6e16fb194ca0c4c265eaa154a2d10d726985709691c773d4f1ed83cb4b876f3555a9c65eb0d785fb93bf5e25a12b094244865aa1330a1869d166018b7b41255ae3ca2ed4f691dec181447934f424c&X-Goog-SignedHeaders=host&X-User=samil-namli, Size: 584}"}
+{"time":"2025-10-26T09:35:25.366602301Z","level":"INFO","msg":"handler: operation stats","stats":{"operations":[{"desc":"updating run metadata","runtime_seconds":0.005219239}],"total_operations":1}}
+{"time":"2025-10-26T09:35:26.280470202Z","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-10-26T09:35:26.506658062Z","level":"INFO","msg":"stream: closing","id":"ptndw3eh"}
+{"time":"2025-10-26T09:35:26.507442835Z","level":"INFO","msg":"handler: closed","stream_id":"ptndw3eh"}
+{"time":"2025-10-26T09:35:26.511418339Z","level":"INFO","msg":"sender: closed","stream_id":"ptndw3eh"}
+{"time":"2025-10-26T09:35:26.51170635Z","level":"INFO","msg":"stream: closed","id":"ptndw3eh"}

@@ -1,0 +1,48 @@
+/workspace/deeplearning/cs559hw/model.py:61: UserWarning: `input_shape` is undefined or non-square, or `rows` is not in [96, 128, 160, 192, 224]. Weights for input shape (224, 224) will be loaded as the default.
+  base_model = BaseClass(weights='imagenet', include_top=False, input_shape=(80, 80, 3))
+[34m[1mwandb[0m: [33mWARNING[0m Model: "MobileNetV2"
+[34m[1mwandb[0m: [33mWARNING[0m ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+[34m[1mwandb[0m: [33mWARNING[0m ┃ Layer (type)                         ┃ Output Shape                ┃         Param # ┃
+[34m[1mwandb[0m: [33mWARNING[0m ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+[34m[1mwandb[0m: [33mWARNING[0m │ input_layer_62 (InputLayer)          │ (None, 80, 80, 3)           │               0 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ mobilenetv2_1.00_224 (Functional)    │ (None, 3, 3, 1280)          │       2,257,984 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ global_average_pooling2d_15          │ (None, 1280)                │               0 │
+[34m[1mwandb[0m: [33mWARNING[0m │ (GlobalAveragePooling2D)             │                             │                 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ dense_139 (Dense)                    │ (None, 256)                 │         327,936 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ dense_140 (Dense)                    │ (None, 64)                  │          16,448 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ dropout_81 (Dropout)                 │ (None, 64)                  │               0 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ dense_141 (Dense)                    │ (None, 1)                   │              65 │
+[34m[1mwandb[0m: [33mWARNING[0m └──────────────────────────────────────┴─────────────────────────────┴─────────────────┘
+[34m[1mwandb[0m: [33mWARNING[0m  Total params: 2,602,433 (9.93 MB)
+[34m[1mwandb[0m: [33mWARNING[0m  Trainable params: 344,449 (1.31 MB)
+[34m[1mwandb[0m: [33mWARNING[0m  Non-trainable params: 2,257,984 (8.61 MB)
+[34m[1mwandb[0m: [33mWARNING[0m
+
+--- Starting Model Training ---
+Epoch 1/250
+[1m112/112[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m19s[0m 104ms/step - loss: 12.9567 - mae: 2.9801 - val_loss: 7.2770 - val_mae: 2.0739
+Epoch 2/250
+[1m112/112[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 12ms/step - loss: 5.3817 - mae: 1.7590 - val_loss: 4.2179 - val_mae: 1.6292
+Epoch 3/250
+[1m112/112[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 12ms/step - loss: 3.9888 - mae: 1.6211 - val_loss: 3.8634 - val_mae: 1.6131
+Epoch 4/250
+[1m112/112[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 11ms/step - loss: 3.8498 - mae: 1.6256 - val_loss: 3.8423 - val_mae: 1.6174
+Epoch 5/250
+[1m112/112[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 11ms/step - loss: 3.8447 - mae: 1.6301 - val_loss: 3.8326 - val_mae: 1.6187
+Epoch 6/250
+[1m112/112[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 12ms/step - loss: 3.8223 - mae: 1.6279 - val_loss: 3.8241 - val_mae: 1.6204
+Epoch 7/250
+[1m112/112[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 13ms/step - loss: 3.8566 - mae: 1.6393 - val_loss: 3.8125 - val_mae: 1.6158
+Epoch 8/250
+[1m112/112[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m1s[0m 11ms/step - loss: 3.8252 - mae: 1.6305 - val_loss: 3.8041 - val_mae: 1.6137
+
+--- Evaluating Model on Test Set ---
+[1m28/28[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m3s[0m 109ms/step - loss: 3.8693 - mae: 1.6126
+Final Test MAE: 1.6126
+Final Test Loss: 3.8693

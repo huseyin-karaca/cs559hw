@@ -1,0 +1,12 @@
+{"time":"2025-10-26T18:25:13.042643689Z","level":"INFO","msg":"stream: starting","core version":"0.22.2"}
+{"time":"2025-10-26T18:25:13.326316046Z","level":"INFO","msg":"stream: created new stream","id":"vatslbip"}
+{"time":"2025-10-26T18:25:13.326915948Z","level":"INFO","msg":"handler: started","stream_id":"vatslbip"}
+{"time":"2025-10-26T18:25:13.330774184Z","level":"INFO","msg":"stream: started","id":"vatslbip"}
+{"time":"2025-10-26T18:25:13.330805384Z","level":"INFO","msg":"sender: started","stream_id":"vatslbip"}
+{"time":"2025-10-26T18:25:13.330817684Z","level":"INFO","msg":"writer: started","stream_id":"vatslbip"}
+{"time":"2025-10-26T18:27:02.761337927Z","level":"INFO","msg":"handler: operation stats","stats":{"operations":[{"desc":"updating run metadata","runtime_seconds":0.002494911}],"total_operations":1}}
+{"time":"2025-10-26T18:27:03.474528205Z","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-10-26T18:27:03.748954033Z","level":"INFO","msg":"stream: closing","id":"vatslbip"}
+{"time":"2025-10-26T18:27:03.749204104Z","level":"INFO","msg":"handler: closed","stream_id":"vatslbip"}
+{"time":"2025-10-26T18:27:03.752463258Z","level":"INFO","msg":"sender: closed","stream_id":"vatslbip"}
+{"time":"2025-10-26T18:27:03.752694959Z","level":"INFO","msg":"stream: closed","id":"vatslbip"}

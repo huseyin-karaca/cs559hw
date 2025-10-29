@@ -1,0 +1,12 @@
+{"time":"2025-10-26T18:34:05.312651037Z","level":"INFO","msg":"stream: starting","core version":"0.22.2"}
+{"time":"2025-10-26T18:34:05.642932277Z","level":"INFO","msg":"stream: created new stream","id":"3dobgpnu"}
+{"time":"2025-10-26T18:34:05.643360218Z","level":"INFO","msg":"handler: started","stream_id":"3dobgpnu"}
+{"time":"2025-10-26T18:34:05.650113316Z","level":"INFO","msg":"stream: started","id":"3dobgpnu"}
+{"time":"2025-10-26T18:34:05.650157527Z","level":"INFO","msg":"writer: started","stream_id":"3dobgpnu"}
+{"time":"2025-10-26T18:34:05.650184997Z","level":"INFO","msg":"sender: started","stream_id":"3dobgpnu"}
+{"time":"2025-10-26T18:35:19.797773238Z","level":"INFO","msg":"handler: operation stats","stats":{"operations":[{"desc":"updating run metadata","runtime_seconds":0.003990577}],"total_operations":1}}
+{"time":"2025-10-26T18:35:20.707954484Z","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-10-26T18:35:20.929036791Z","level":"INFO","msg":"stream: closing","id":"3dobgpnu"}
+{"time":"2025-10-26T18:35:20.929959774Z","level":"INFO","msg":"handler: closed","stream_id":"3dobgpnu"}
+{"time":"2025-10-26T18:35:20.933061227Z","level":"INFO","msg":"sender: closed","stream_id":"3dobgpnu"}
+{"time":"2025-10-26T18:35:20.933282178Z","level":"INFO","msg":"stream: closed","id":"3dobgpnu"}

@@ -1,0 +1,115 @@
+[34m[1mwandb[0m: [33mWARNING[0m Model: "Custom_CNN"
+[34m[1mwandb[0m: [33mWARNING[0m ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+[34m[1mwandb[0m: [33mWARNING[0m ┃ Layer (type)                         ┃ Output Shape                ┃         Param # ┃
+[34m[1mwandb[0m: [33mWARNING[0m ┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+[34m[1mwandb[0m: [33mWARNING[0m │ conv2d (Conv2D)                      │ (None, 78, 78, 128)         │           3,584 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ batch_normalization                  │ (None, 78, 78, 128)         │             512 │
+[34m[1mwandb[0m: [33mWARNING[0m │ (BatchNormalization)                 │                             │                 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ max_pooling2d (MaxPooling2D)         │ (None, 39, 39, 128)         │               0 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ conv2d_1 (Conv2D)                    │ (None, 37, 37, 32)          │          36,896 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ batch_normalization_1                │ (None, 37, 37, 32)          │             128 │
+[34m[1mwandb[0m: [33mWARNING[0m │ (BatchNormalization)                 │                             │                 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ max_pooling2d_1 (MaxPooling2D)       │ (None, 18, 18, 32)          │               0 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ conv2d_2 (Conv2D)                    │ (None, 16, 16, 64)          │          18,496 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ batch_normalization_2                │ (None, 16, 16, 64)          │             256 │
+[34m[1mwandb[0m: [33mWARNING[0m │ (BatchNormalization)                 │                             │                 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ max_pooling2d_2 (MaxPooling2D)       │ (None, 8, 8, 64)            │               0 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ flatten (Flatten)                    │ (None, 4096)                │               0 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ dense (Dense)                        │ (None, 64)                  │         262,208 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ batch_normalization_3                │ (None, 64)                  │             256 │
+[34m[1mwandb[0m: [33mWARNING[0m │ (BatchNormalization)                 │                             │                 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ dropout (Dropout)                    │ (None, 64)                  │               0 │
+[34m[1mwandb[0m: [33mWARNING[0m ├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+[34m[1mwandb[0m: [33mWARNING[0m │ dense_1 (Dense)                      │ (None, 1)                   │              65 │
+[34m[1mwandb[0m: [33mWARNING[0m └──────────────────────────────────────┴─────────────────────────────┴─────────────────┘
+[34m[1mwandb[0m: [33mWARNING[0m  Total params: 322,401 (1.23 MB)
+[34m[1mwandb[0m: [33mWARNING[0m  Trainable params: 321,825 (1.23 MB)
+[34m[1mwandb[0m: [33mWARNING[0m  Non-trainable params: 576 (2.25 KB)
+[34m[1mwandb[0m: [33mWARNING[0m
+
+--- Starting Model Training ---
+Epoch 1/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m17s[0m 46ms/step - loss: 3.9856 - mae: 3.9854 - val_loss: 4.2957 - val_mae: 4.2955
+Epoch 2/50
+[1m219/223[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 4ms/step - loss: 3.7869 - mae: 3.7867
+[PeriodicValidation] Epoch 2: val_loss=3.6995, val_mae=3.6993
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 9ms/step - loss: 3.7526 - mae: 3.7524 - val_loss: 3.6995 - val_mae: 3.6993
+Epoch 3/50
+[1m223/223[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 6ms/step - loss: 3.5173 - mae: 3.5171 - val_loss: 4.5631 - val_mae: 4.5629
+Epoch 4/50
+[1m  6/223[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m2s[0m 10ms/step - loss: 3.5261 - mae: 3.5259  
+[33m[W 2025-10-29 10:56:55,889][0m Trial 0 failed with parameters: {'model_architecture': 'Custom_CNN', 'learning_rate': 0.0001, 'batch_size': 16, 'loss_function': 'mean_absolute_error', 'initializer': 'glorot_uniform', 'use_batch_norm': True, 'filters_0': 128, 'filters_1': 32, 'filters_2': 64} because of the following error: KeyboardInterrupt().[0m
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/main.py", line 164, in objective
+    return train_and_evaluate(params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/main.py", line 94, in train_and_evaluate
+    model.fit(
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/utils/traceback_utils.py", line 117, in error_handler
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/backend/tensorflow/trainer.py", line 399, in fit
+    logs = self.train_function(iterator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/backend/tensorflow/trainer.py", line 242, in function
+    if not opt_outputs.has_value():
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/data/ops/optional_ops.py", line 176, in has_value
+    return gen_optional_ops.optional_has_value(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/ops/gen_optional_ops.py", line 172, in optional_has_value
+    _result = pywrap_tfe.TFE_Py_FastPathExecute(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+[33m[W 2025-10-29 10:56:55,892][0m Trial 0 failed with value None.[0m
+Traceback (most recent call last):
+  File "/workspace/deeplearning/cs559hw/main.py", line 167, in <module>
+    study.optimize(objective, n_trials=8)
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/study.py", line 490, in optimize
+    _optimize(
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/_optimize.py", line 63, in _optimize
+    _optimize_sequential(
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/_optimize.py", line 160, in _optimize_sequential
+    frozen_trial_id = _run_trial(study, func, catch)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/_optimize.py", line 258, in _run_trial
+    raise func_err
+  File "/usr/local/lib/python3.12/dist-packages/optuna/study/_optimize.py", line 201, in _run_trial
+    value_or_values = func(trial)
+                      ^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/main.py", line 164, in objective
+    return train_and_evaluate(params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/deeplearning/cs559hw/main.py", line 94, in train_and_evaluate
+    model.fit(
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/utils/traceback_utils.py", line 117, in error_handler
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/backend/tensorflow/trainer.py", line 399, in fit
+    logs = self.train_function(iterator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/keras/src/backend/tensorflow/trainer.py", line 242, in function
+    if not opt_outputs.has_value():
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/data/ops/optional_ops.py", line 176, in has_value
+    return gen_optional_ops.optional_has_value(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/tensorflow/python/ops/gen_optional_ops.py", line 172, in optional_has_value
+    _result = pywrap_tfe.TFE_Py_FastPathExecute(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

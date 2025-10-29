@@ -1,3 +1,6 @@
+
+
+
 import tensorflow as tf
 import wandb
 from wandb.integration.keras import WandbMetricsLogger, WandbModelCheckpoint  # ⬅ NEW
@@ -10,6 +13,26 @@ TRAIN_DIR = 'SCUT_FBP5500_downsampled/training'
 VALID_DIR = 'SCUT_FBP5500_downsampled/validation'
 TEST_DIR = 'SCUT_FBP5500_downsampled/test'
 
+class PeriodicValidation(tf.keras.callbacks.Callback):
+    def __init__(self, val_data, period=2, log_to_wandb=True):
+        super().__init__()
+        self.val_data = val_data
+        self.period = period
+        self.log_to_wandb = log_to_wandb
+
+    def on_epoch_end(self, epoch, logs=None):
+        if (epoch + 1) % self.period == 0:
+            val_loss, val_mae = self.model.evaluate(self.val_data, verbose=0)
+            print(f"\n[PeriodicValidation] Epoch {epoch+1}: "
+                  f"val_loss={val_loss:.4f}, val_mae={val_mae:.4f}")
+            if self.log_to_wandb:
+                wandb.log({
+                    'periodic/val_loss': val_loss,
+                    'periodic/val_mae': val_mae,
+                    'epoch': epoch + 1
+                })
+
+
 def train_and_evaluate(params):
     """
     A simple and direct training loop that takes all tunable parameters.
@@ -21,9 +44,9 @@ def train_and_evaluate(params):
 
         # --- Init WandB run ---
     wandb.init(
-        project="facial-attractiveness-cs559",
+        project="facial-attractiveness-trainings_architectural_v3",
         config=params,
-        name=params['model_architecture'] + "_" + params["loss_function"] + "_" + params["initializor"] + "_" + params["learning_rate"] + "_" + params["use_batch_norm"]+"_run",
+        name=params['model_architecture'] + "_" + params["loss_function"] +  "_" + str(params["learning_rate"]) + "_" + str(params["batch_size"]) + "_run",
         tags=["regression", "cs559", "transfer" if params['model_architecture'] != 'Custom_CNN' else "custom"],
         reinit=True
     )
@@ -65,7 +88,8 @@ def train_and_evaluate(params):
     )
     callbacks = [
         early_stopping,
-        WandbMetricsLogger(log_freq="epoch"),  
+        WandbMetricsLogger(log_freq="epoch"), 
+        PeriodicValidation(valid_dataset, period=2)  # ← evaluate every 2 epochs
     ]
 
     # 5. Train the model
@@ -114,34 +138,59 @@ if __name__ == '__main__':
 
     def objective(trial):
 
-        model_arch = trial.suggest_categorical('model_architecture', ['Custom_CNN', 'VGG16', 'ResNet50', 'MobileNetV2', 'EfficientNetB0'])
+        model_arch = trial.suggest_categorical('model_architecture', ['Custom_CNN']) #'VGG16', 'ResNet50', 'MobileNetV2'])
         params = {
             'model_architecture': model_arch,
-            'learning_rate': trial.suggest_categorical('learning_rate', [1e-5,1e-4,1e-3,1e-2]),
-            'batch_size': trial.suggest_categorical('batch_size', [16, 32, 64]),
-            'loss_function': trial.suggest_categorical('loss_function', ['mean_absolute_error', 'mean_squared_error',"tf.keras.losses.Huber(delta=1.0)"]),
-            'num_dense_layers': trial.suggest_int('num_dense_layers', 1, 3),
-            'dropout_rate': trial.suggest_float('dropout_rate', 0.0, 0.6),
+            'learning_rate': trial.suggest_categorical('learning_rate', [1e-4]),
+            'batch_size': trial.suggest_categorical('batch_size', [16]),#, 32, 64]),
+            'loss_function': trial.suggest_categorical('loss_function', ['mean_absolute_error']), #, 'mean_squared_error',"huber"]),
+            'num_dense_layers': 1, #trial.suggest_int('num_dense_layers', 1, 3),
+            'dropout_rate': 0.3, #trial.suggest_float('dropout_rate', 0.0, 0.6),
             'epochs': 50,  # Keep fixed for consistency
-            'early_stopping_patience': 5,  # Keep fixed for consistency
+            'early_stopping_patience': 8,  # Keep fixed for consistency
         }
 
         # Add architecture-specific parameters for Custom CNN
         if model_arch == 'Custom_CNN':
-            params['initializer'] = trial.suggest_categorical('initializer', ['glorot_uniform', 'random_normal'])
-            params['use_batch_norm'] = trial.suggest_categorical('use_batch_norm', [True, False])
-            params['l2_reg'] = trial.suggest_float('l2_reg', 1e-6, 1e-2, log=True)
-            params['num_conv_layers'] = trial.suggest_int('num_conv_layers', 2, 4)
+            params['initializer'] = trial.suggest_categorical('initializer', ['glorot_uniform'])#, 'random_normal'])
+            params['use_batch_norm'] = trial.suggest_categorical('use_batch_norm', [True])#, False])
+            params['l2_reg'] = 1e-6 #trial.suggest_float('l2_reg', 1e-6), 1e-2, log=True)
+            params['num_conv_layers'] = 3 # trial.suggest_int('num_conv_layers', 2, 4)
             for i in range(params['num_conv_layers']):
                 params[f'filters_{i}'] = trial.suggest_categorical(f'filters_{i}', [32, 64, 128])
         
         # All models have a dense head - add dense layer parameters
         for i in range(params['num_dense_layers']):
-            params[f'dense_units_{i}'] = trial.suggest_categorical(f'dense_units_{i}', [64, 128, 256, 512])
+            params[f'dense_units_{i}'] = 64 #trial.suggest_categorical(f'dense_units_{i}', [64, 128, 256, 512])
 
 
         return train_and_evaluate(params)
 
     study = optuna.create_study(direction='minimize')
-    study.optimize(objective, n_trials=50)
+    study.optimize(objective, n_trials=27)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     
