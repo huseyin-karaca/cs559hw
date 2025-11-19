@@ -6,7 +6,7 @@ Abdullah Şamil Namlı
 namli@ee.bilkent.edu.tr
 
 Hüseyin Karaca
-ID
+22401376
 huseyin.karaca@bilkent.edu.tr
 
 
