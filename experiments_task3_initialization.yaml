@@ -1,0 +1,267 @@
+base_config: config.yaml
+
+experiments:
+  - name: task3_xavier_seed1516
+    config:
+      experiment:
+        seed: 1516
+      model:
+        initializer: xavier
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+
+  - name: task3_xavier_seed12122
+    config:
+      experiment:
+        seed: 12122
+      model:
+        initializer: xavier
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+
+  - name: task3_xavier_seed2221
+    config:
+      experiment:
+        seed: 2221
+      model:
+        initializer: xavier
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+
+  - name: task3_gaussian_0.01_seed1516
+    config:
+      experiment:
+        seed: 1516
+      model:
+        initializer: gaussian
+        gaussian_stddev: 0.01
+        use_batch_norm: true
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+
+  - name: task3_gaussian_0.01_seed12122
+    config:
+      experiment:
+        seed: 12122
+      model:
+        initializer: gaussian
+        gaussian_stddev: 0.01
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+
+  - name: task3_gaussian_0.01_seed2221
+    config:
+      experiment:
+        seed: 2221
+      model:
+        initializer: gaussian
+        gaussian_stddev: 0.01
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+
+  - name: task3_gaussian_0.02_seed1516
+    config:
+      experiment:
+        seed: 1516
+      model:
+        initializer: gaussian
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+
+  - name: task3_gaussian_0.02_seed12122
+    config:
+      experiment:
+        seed: 12122
+      model:
+        initializer: gaussian
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+
+  - name: task3_gaussian_0.02_seed2221
+    config:
+      experiment:
+        seed: 2221
+      model:
+        initializer: gaussian
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+
+  - name: task3_gaussian_0.05_seed1516
+    config:
+      experiment:
+        seed: 1516
+      model:
+        initializer: gaussian
+        gaussian_stddev: 0.05
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+        
+  - name: task3_gaussian_0.05_seed12122
+    config:
+      experiment:
+        seed: 12122
+      model:
+        initializer: gaussian
+        gaussian_stddev: 0.05
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+        
+  - name: task3_gaussian_0.05_seed2221
+    config:
+      experiment:
+        seed: 2221
+      model:
+        initializer: gaussian
+        gaussian_stddev: 0.05
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64

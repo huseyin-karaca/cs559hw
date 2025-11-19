@@ -1,0 +1,334 @@
+base_config: config.yaml
+
+experiments:
+
+  - name: task6_baseline_lr_0.001_bs_64_seed42
+    config:
+      experiment:
+        seed: 42
+      model:
+        initializer: xavier
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+        optimizer:
+          name: adam
+          learning_rate: 0.001
+          beta_1: 0.9
+          beta_2: 0.999
+
+  - name: task6_baseline_lr_0.001_bs_64_seed2221
+    config:
+      experiment:
+        seed: 2221
+      model:
+        initializer: xavier
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+        optimizer:
+          name: adam
+          learning_rate: 0.001
+          beta_1: 0.9
+          beta_2: 0.999
+
+  - name: task6_lr_0.0005_bs_64_seed42
+    config:
+      experiment:
+        seed: 42
+      model:
+        initializer: xavier
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+        optimizer:
+          name: adam
+          learning_rate: 0.0005
+          beta_1: 0.9
+          beta_2: 0.999
+
+  - name: task6_lr_0.0005_bs_64_seed2221
+    config:
+      experiment:
+        seed: 2221
+      model:
+        initializer: xavier
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+        optimizer:
+          name: adam
+          learning_rate: 0.0005
+          beta_1: 0.9
+          beta_2: 0.999
+
+
+  - name: task6_lr_0.0001_bs_64_seed42
+    config:
+      experiment:
+        seed: 42
+      model:
+        initializer: xavier
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+        optimizer:
+          name: adam
+          learning_rate: 0.0001
+          beta_1: 0.9
+          beta_2: 0.999
+
+
+  - name: task6_lr_0.002_bs_64_seed42
+    config:
+      experiment:
+        seed: 42
+      model:
+        initializer: xavier
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 64
+        optimizer:
+          name: adam
+          learning_rate: 0.002
+          beta_1: 0.9
+          beta_2: 0.999
+  
+
+  - name: task6_lr_0.001_bs_32_seed42
+    config:
+      experiment:
+        seed: 42
+      model:
+        initializer: xavier
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 32
+        optimizer:
+          name: adam
+          learning_rate: 0.001
+          beta_1: 0.9
+          beta_2: 0.999
+
+  - name: task6_lr_0.001_bs_32_seed2221
+    config:
+      experiment:
+        seed: 2221
+      model:
+        initializer: xavier
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 32
+        optimizer:
+          name: adam
+          learning_rate: 0.001
+          beta_1: 0.9
+          beta_2: 0.999
+
+
+  - name: task6_lr_0.001_bs_128_seed42
+    config:
+      experiment:
+        seed: 42
+      model:
+        initializer: xavier
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 128
+        optimizer:
+          name: adam
+          learning_rate: 0.001
+          beta_1: 0.9
+          beta_2: 0.999
+
+
+
+  - name: task6_lr_0.0005_bs_32_seed42
+    config:
+      experiment:
+        seed: 42
+      model:
+        initializer: xavier
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 32
+        optimizer:
+          name: adam
+          learning_rate: 0.0005
+          beta_1: 0.9
+          beta_2: 0.999
+
+  - name: task6_lr_0.0005_bs_32_seed2221
+    config:
+      experiment:
+        seed: 2221
+      model:
+        initializer: xavier
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 32
+        optimizer:
+          name: adam
+          learning_rate: 0.0005
+          beta_1: 0.9
+          beta_2: 0.999
+
+
+  - name: task6_lr_0.002_bs_128_seed42
+    config:
+      experiment:
+        seed: 42
+      model:
+        initializer: xavier
+        gaussian_stddev: 0.02
+        use_batch_norm: true
+        l2_weight: 0.0001
+        dropout_rate: 0.3
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+        batch_size: 128
+        optimizer:
+          name: adam
+          learning_rate: 0.002
+          beta_1: 0.9
+          beta_2: 0.999

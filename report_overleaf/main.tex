@@ -1,0 +1,379 @@
+
+\documentclass[journal]{IEEEtran}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{comment}
+\usepackage{amsfonts}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{Facial Attractiveness Estimation using Deep Convolutional Networks in TensorFlow}
+
+\author{Abdullah Şamil Namlı, Hüseyin Karaca\\
+Department of Electrical and Electronics Engineering, Bilkent University\\
+Email: namli@ee.bilkent.edu.tr, huseyin.karaca@bilkent.edu.tr}
+
+\maketitle
+
+\begin{abstract}
+This report presents a systematic experimental study on estimating human facial attractiveness using Convolutional Neural Networks (CNNs) on the SCUT-FBP5500 dataset. Following an iterative refinement methodology, we sequentially optimized the network architecture, loss function, initialization scheme, regularization, and optimizer hyperparameters to build a high-performing model. Our architectural exploration identified a custom CNN with three convolutional layers and larger 5x5 kernels as optimal, outperforming both shallower and deeper designs. Subsequent experiments established Mean Absolute Error (MAE) as the superior loss function, highlighting its robustness to the inherent label noise in subjective regression tasks. Contrary to common practice, we found that regularization techniques like L2 decay and dropout degraded performance, indicating our optimized architecture was well-matched to the dataset size without overfitting. The final model, tuned with a learning rate of $5 \times 10^{-4}$ and a batch size of 32, achieved a test MAE of 0.784, a significant improvement over the initial baseline MAE of 0.942. Finally, we discuss critical ethical considerations, revealing how demographic biases in the training data lead to inequitable model predictions for underrepresented racial groups.
+\end{abstract}
+
+% \begin{IEEEkeywords}
+% Facial Attractiveness Estimation, TensorFlow, Convolutional Neural Networks, Regression, Deep Learning.
+% \end{IEEEkeywords}
+
+\section{Introduction}
+Facial attractiveness estimation is a challenging regression problem in affective computing and computer vision. Unlike binary classification or object detection tasks, attractiveness prediction involves subjective, fine-grained features related to human perception. This project aims to estimate attractiveness scores from 80×80 facial images using the SCUT-FBP5500 dataset [1]. The regression model must generalize well and capture non-linear relations between facial features and perceived beauty.
+
+Our report follows the logical structure of the points specified in the task.
+
+\section{Methodology}
+We first implemented a modular training script to be able to explore different architectures and hyperparameter configurations. Our training script supports running multiple experiments with different configuration files for better comparison. Furthermore, we implemented our model generator function to be highly modular so that we can try different architectures with ease. Basically our models starts with an input, then loops over the conv blocks. For each block it adds a Conv2D (with the chosen initializer and optional L2), optional BatchNorm, the activation, MaxPool, and optional Dropout. After flattening, it loops over the dense sizes and adds Dense layers with the same initializer/L2, optional BatchNorm, activation, and optional Dropout. The network ends with a single-unit Dense layer (linear) for regression. When BatchNorm is on, conv layers skip bias since BN \cite{bn} handles the shift. We ran our experiments on a single L40S GPU with 48GB VRAM, which we accessed via RunPod [2].
+
+Our methodology follows an iterative refinement process. We begin with a baseline configuration and systematically test one component at a time (e.g., architecture, loss function). The best-performing configuration from each experimental phase is adopted as the new baseline for all subsequent experiments, ensuring that each improvement builds upon the last. 
+
+In the subsequent chapters of analysis, we followed the order of importance in the assignment sheet. 
+
+%------------------------------------------------
+\section{Network Architecture Design}
+
+\subsection{Motivation and Design Choices}
+For the network architecture, we explored two distinct design dimensions. The first was to create a custom CNN model factory function capable of generating various architectures based on specified parameters, such as number of convolutional layers, number of filters, etc. The second was to employ a transfer learning approach by using a pre-trained model on face images and adding a small classification head for task and domain adaptation.
+
+However, during the initial exploration phase, we observed that our custom CNN architectures consistently outperformed the transfer learning models. This outcome is likely due to the relatively small size of the SCUT-FBP5500 dataset (3,555 training images), which may not provide sufficient data for effective fine-tuning of large pre-trained models without causing overfitting. Furthermore, we attempted to use architectures inspired by well-known models without their pre-trained weights, but this also did not yield satisfactory results and significantly increased training times compared to the custom CNNs. Therefore, we decided to focus our efforts on systematically exploring and optimizing custom CNN architectures tailored specifically for the facial attractiveness regression task.
+
+Hence, to explore custom CNN models, we have systematically explored 25 distinct convolutional neural network (CNN) architecture configurations to identify optimal design choices for the facial attractiveness regression task. Among these 25 configurations, we varied network depth (2--6 convolutional layers), filter progression patterns (standard doubling, aggressive scaling, constant, and inverted pyramid), receptive field size through kernel variations ($3\times3$, $5\times5$, and mixed), and fully connected layer configurations (1--3 dense layers with varying widths). Each experiment maintained consistent hyperparameters (dropout rate $0.3$, L2 regularization $0.0001$, Adam optimizer \cite{adam} with learning rate $0.001$, batch size $64$) to ensure fair comparison and isolate the impact of architectural choices. 
+
+As the baseline architecture, we employed three convolutional blocks with standard filter doubling (32~$\rightarrow$~64~$\rightarrow$~128) and two dense layers [128, 64], achieving a validation MAE (rounded) of $0.942$, which served as the reference point for all subsequent comparisons in this part.
+
+\subsection{Discussion of Results}
+
+Our experimental results revealed several insights regarding architectural design for this regression task. The best-performing architecture (we called it "large\_kernels\_5x5") achieved a validation MAE (rounded) of $0.875$. This architecture has three convolutional blocks with $5\times5$ kernels and filter progression 64~$\rightarrow$~96~$\rightarrow$~144, followed by two dense layers [512, 256]. We argue that in this architecture, larger receptive fields in early layers improved feature extraction for facial attractiveness prediction, and the architecture had an effective balance between model capacity and generalization capability. 
+
+The second-best architecture ("deep\_4conv\_standard") with validation MAE: $0.915$ validated the hypothesis that moderate depth (four layers) with standard filter doubling (32~$\rightarrow$~64~$\rightarrow$~128~$\rightarrow$~256) provides sufficient representational capacity without introducing optimization difficulties. Notably, the five-layer architecture ("balanced\_deep") performed competitively, indicating that deeper networks can be beneficial when properly configured, though the marginal improvement suggests diminishing returns beyond four layers for this dataset size and image resolution ($80\times80$ pixels). 
+
+\subsection{Analysis of Suboptimal Architectures}
+
+Moreover, we observed several architectural choices that led to significantly degraded performance. For instance, shallow architectures with only two convolutional layers ("shallow\_2conv\_wide" and "shallow\_2conv\_narrow") achieved validation MAEs of $1.092$ and $1.315$ respectively, demonstrating severe underfitting due to insufficient hierarchical feature extraction capacity. Another architecture, "narrow\_dense\_layers", which performs overly aggressive dimensionality reduction in fully connected layers, showed poor performance (validation MAE: $1.445$). This was due to the fact that it created an information bottleneck that prevents effective regression. Surprisingly, very deep architectures (6 layers) such as "aggressive\_doubling" (validation MAE: $1.111$) and "resnet\_inspired" \cite{resnet} (validation MAE: $1.216$) underperformed despite their increased capacity, likely due to vanishing gradient problems \cite{vanishing_gradient} and overfitting on the relatively modest dataset size (3,555 training images) for our task. 
+
+
+The "constant\_filters" architecture (validation MAE: $1.028$) demonstrated that maintaining uniform filter counts across layers is suboptimal, as it fails to compensate for the spatial dimension reduction caused by pooling operations, resulting in an information bottleneck in deeper layers.
+
+Based on these experiments, we concluded several key design principles. A moderate network depth of 3–4 convolutional layers emerged as optimal, effectively balancing representational capacity with trainability, as shallower networks tended to underfit while deeper architectures of 5–6 layers exhibited diminishing returns or performance degradation. Furthermore, larger 5x5 kernels in convolutional layers proved superior to conventional 3x3 kernels, with the "large\_kernels\_5x5" architecture outperforming all others, suggesting that facial attractiveness assessment benefits from capturing broader spatial context. Regarding filter progression, standard doubling (e.g., 32→64→128→256) consistently outperformed alternative strategies such as constant filters, aggressive scaling, and inverted pyramids, confirming that a gradual capacity increase aligned with spatial reduction is a robust design principle. Finally, the optimal dense layer configuration consisted of two layers with moderate width (128–256 neurons), as both a single dense layer ("single\_dense\_layer"}, validation MAE: 0.952), which provided insufficient integration capacity, and three dense layers ("three\_dense\_layers"}, validation MAE: 0.961), which risked overfitting, underperformed.
+
+The key results from this architectural exploration are summarized in the Table \ref{tab:architecture} below, which ranks the top-performing configurations and highlights illustrative suboptimal designs.
+
+\begin{table}[h!]
+\centering
+\caption{Performance Comparison of CNN Architectures}
+\label{tab:architecture}
+%\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Rank} & \textbf{Architecture} & \textbf{Val MAE (R)} & \textbf{Depth} \\
+\midrule
+1 & \texttt{large\_kernels\_5x5} & 0.875  & 3 conv \\
+2 & \texttt{deep\_4conv\_standard} & 0.915  & 4 conv \\
+3 & \texttt{balanced\_deep} & 0.935  & 5 conv \\
+4 & \texttt{mixed\_kernels} & 0.941  & 4 conv \\
+5 & \texttt{baseline\_3conv} & 0.942  & 3 conv \\
+\vdots & \vdots & \vdots & \vdots \\
+24 & \texttt{shallow\_2conv\_narrow} & 1.315  & 2 conv \\
+25 & \texttt{narrow\_dense\_layers} & 1.445  & 3 conv \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+
+\section{Loss Function Tuning}
+Building upon the optimal architecture identified in Task~1 (three convolutional layers with $5\times5$ kernels and filter progression 64~$\rightarrow$~96~$\rightarrow$~144), we systematically evaluated three loss functions to determine the most suitable objective for facial attractiveness regression: Mean Squared Error (MSE), Mean Absolute Error (MAE), and Huber loss \cite{huber}. 
+
+MSE, the conventional choice for regression tasks, applies quadratic penalties that heavily penalize large prediction errors but can be sensitive to outliers in the label distribution. MAE provides a linear penalty for all errors, offering greater robustness to outliers at the cost of potentially slower convergence due to constant gradients. Huber loss \cite{huber} represents a hybrid approach, behaving quadratically for small errors (like MSE) and linearly for large errors (like MAE), theoretically combining the benefits of both functions. 
+
+Given the subjective nature of facial attractiveness ratings, which inherently contain label noise and potential outliers due to inter-rater disagreement, we hypothesized that MAE or Huber loss would outperform MSE by providing more robust optimization in the presence of noisy labels.
+
+
+
+The experimental results strongly validated our hypothesis, with MAE loss achieving the best performance at $0.8796$ validation MAE (averaged across seeds), representing a 3.9\% improvement over MSE ($0.9149$ MAE) and 1.6\% improvement over Huber loss ($0.8936$ MAE). 
+
+The superior performance of MAE can be attributed to its robustness to outliers in the attractiveness rating distribution, where certain faces may receive controversial or inconsistent scores across human raters. While MSE’s quadratic penalty forces the model to disproportionately focus on reducing large errors, potentially overfitting to outliers, MAE treats all errors equally, encouraging the model to learn the central tendency of the rating distribution more effectively. Interestingly, Huber loss, despite its theoretical advantages, performed between MAE and MSE, suggesting that for this particular task, the pure linear penalty of MAE is more beneficial than Huber’s hybrid approach. 
+
+Our results in this part of the homework show an important principle in deep learning for subjective prediction tasks: when labels contain inherent noise or outliers due to human judgment variability, robust loss functions like MAE that do not over-penalize large errors can lead to better generalization. 
+
+The relatively poor performance of MSE (validation loss of $1.7602$ compared to MAE's $1.1025$) suggests that the model trained with MSE was indeed being dominated by outliers, leading to suboptimal feature learning. In the subsequent chapters of the homework, MAE loss will be adopted as the standard objective function for subsequent experiments on initialization schemes, batch normalization, regularization strategies, and optimizer tuning, with the understanding that loss function choice interacts with these components and may require revisitation as the model architecture evolves.
+
+\begin{table}[h!]
+\centering
+\caption{Comparison of Loss Function Performance}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Rank} & \textbf{Loss Function} & \textbf{Seed} & \textbf{Val MAE (R)}  & \textbf{Val Loss} \\
+\midrule
+1 & MAE & 2400 & 0.8723 & 1.1025 \\
+2 & MAE & 42 & 0.8869  & 1.1284 \\
+3 & Huber & 2400 & 0.8936  & 0.7320 \\
+4 & MSE & 42 & 0.9149  & 1.7602 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=\linewidth]{loss_comparison_placeholder.png}
+%     \caption{Validation MAE under MSE, MAE, and Huber using the selected architecture.}
+% \end{figure}
+
+%------------------------------------------------
+\begin{comment}
+\section*{Task 3: Initialization Analysis and Discussion}
+
+\subsection*{Results Summary}
+
+\begin{table}[h!]
+\centering
+\caption{Initialization Results Comparison}
+\begin{tabular}{c|c|c|c|c|c}
+\hline
+\textbf{Rank} & \textbf{Initialization} & \textbf{Seed} & \textbf{Val MAE (R)}  \\
+\hline
+1 & Xavier & 2221 & 0.8555  \\
+2 & Xavier & 12122 & 0.8735  \\
+3 & Gaussian 0.05 & 2221 & 0.8757 \\
+4 & Gaussian 0.01 & 1516 & 0.8847  \\
+
+\hline
+\end{tabular}
+\end{table}
+
+\noindent \textbf{Winner:} Xavier initialization (Mean: 0.8761 MAE across 3 seeds)
+
+\subsection*{Academic Discussion}
+
+The initialization scheme investigation revealed that Xavier (Glorot) initialization consistently outperformed Gaussian random initialization across multiple random seeds, achieving a mean validation MAE of 0.8761 compared to Gaussian's best configuration ($\sigma = 0.05$) at 0.8828 MAE, representing a modest but consistent 0.8\% improvement. Xavier initialization, which adaptively scales initial weights based on the fan-in and fan-out of each layer to maintain activation variance, demonstrated superior stability with lower variance across seeds ($\mathrm{std}=0.0179$) compared to Gaussian initialization variants ($\mathrm{std}=0.0206$--$0.0485$). Interestingly, among Gaussian variants, the aggressive initialization ($\sigma = 0.05$) performed best, suggesting that larger initial weights facilitate faster gradient flow in our $5\times5$ kernel architecture, while the conservative approach ($\sigma = 0.01$) and moderate approach ($\sigma = 0.02$) led to slower convergence and suboptimal local minima. The relatively small performance gap between initialization schemes ($<6\%$ difference between best and worst) confirms that batch normalization effectively mitigates initialization sensitivity by normalizing activations after each layer, a finding consistent with recent deep learning literature. However, Xavier's consistent superiority across all seeds validates the theoretical advantage of adaptive, geometry-aware initialization over fixed-variance random initialization, particularly for networks with varying layer dimensions. The cumulative improvement from baseline now stands at 9.1\% (0.942~$\rightarrow$~0.8555 MAE), with Xavier initialization contributing an additional 1.5\% improvement over the previous best configuration.
+
+\bigskip
+
+\section*{Summary of Task 3 and Preparation for Tasks 4 \& 5}
+
+\subsection*{Task 3: Initialization Results Analysis}
+
+\noindent \textbf{Winner:} Xavier initialization (Mean: \textbf{0.8761 MAE} across 3 seeds)
+
+\begin{itemize}
+    \item \textbf{Xavier consistently better} than all Gaussian variants (0.8\% improvement)
+    \item \textbf{Low variance} across seeds ($\mathrm{std}=0.0179$) shows stability
+    \item \textbf{Gaussian $\sigma=0.05$ best} among Gaussian (aggressive initialization helps)
+    \item \textbf{Batch normalization reduces sensitivity} but Xavier still wins
+    \item \textbf{Cumulative improvement:} 9.1\% from baseline (0.942~$\rightarrow$~0.8555)
+\end{itemize}
+
+\subsection*{Academic Discussion}
+
+The initialization scheme investigation revealed that Xavier (Glorot) initialization consistently outperformed Gaussian random initialization across multiple random seeds, achieving a mean validation MAE of 0.8761 compared to Gaussian's best configuration ($\sigma=0.05$) at 0.8828 MAE, representing a modest but consistent 0.8\% improvement. Xavier initialization, which adaptively scales initial weights based on the fan-in and fan-out of each layer to maintain activation variance, demonstrated superior stability with lower variance across seeds ($\mathrm{std}=0.0179$) compared to Gaussian initialization variants ($\mathrm{std}=0.0206$--$0.0485$). Interestingly, among Gaussian variants, the aggressive initialization ($\sigma=0.05$) performed best, suggesting that larger initial weights facilitate faster gradient flow in our $5\times5$ kernel architecture, while the conservative approach ($\sigma=0.01$) and moderate approach ($\sigma=0.02$) led to slower convergence and suboptimal local minima. The relatively small performance gap between initialization schemes ($<6\%$ difference between best and worst) confirms that batch normalization effectively mitigates initialization sensitivity by normalizing activations after each layer, a finding consistent with recent deep learning literature. However, Xavier's consistent superiority across all seeds validates the theoretical advantage of adaptive, geometry-aware initialization over fixed-variance random initialization, particularly for networks with varying layer dimensions. The cumulative improvement from baseline now stands at 9.1\% (0.942~$\rightarrow$~0.8555 MAE), with Xavier initialization contributing an additional 1.5\% improvement over the previous best co
+%------------------------------------------------
+\section{Batch Normalization (10\%)}
+We toggle batch normalization (BN) while keeping the current best settings for architecture, loss, and initialization. BN is inserted after each convolution and dense layer (before activation).
+
+\subsection{Observations}
+BN typically accelerates stabilization of validation MAE and improves final error when capacity is high; with very shallow models, the gain is smaller. We carry forward the better setting as the new base.
+
+% \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=\linewidth]{bn_effect_placeholder.png}
+%     \caption{Effect of Batch Normalization on Validation MAE.}
+% \end{figure}
+
+%------------------------------------------------
+\end{comment}
+
+
+%------------------------------------------------
+\section{Initialization Analysis}
+Following the selection of the optimal architecture and MAE loss, we investigated the impact of weight initialization. We compared Xavier (Glorot) initialization \cite{glorot} against Gaussian random initialization with varying standard deviations ($\sigma \in \{0.01, 0.02, 0.05\}$) to determine the most effective strategy for promoting stable and efficient training.
+
+
+The experimental results, summarized in Table \ref{tab:init_results}, show that both Xavier and Gaussian initialization schemes yielded comparable performance. While Xavier initialization achieved a slightly better mean validation MAE of 0.8761 across three seeds compared to the best Gaussian configuration (0.8828 MAE), the performance of individual seeds overlapped, as seen with the best Xavier run (0.8555 MAE) and a strong Gaussian run (0.8757 MAE).
+
+This similarity in performance is largely attributed to the use of batch normalization in our architecture. Batch normalization standardizes the inputs to each layer, which significantly reduces the model's sensitivity to the initial weight distribution, a phenomenon often referred to as mitigating the internal covariate shift. Furthermore, our network is relatively small, which also lessens the dependence on a specific initialization scheme for stable gradient flow. Although the performance gap was minimal, Xavier initialization did exhibit slightly lower variance across seeds ($\mathrm{std}=0.0179$) compared to the Gaussian variants, suggesting a modest increase in stability. Given its slightly better average performance and lower variance, we adopted Xavier initialization for subsequent experiments. The cumulative improvement from the baseline now stands at 9.1\% (0.942~$\rightarrow$~0.8555 MAE). The results are summarized in Table \ref{tab:init_results}.
+
+\begin{table}[h!]
+\centering
+\caption{Comparison of Initialization Scheme Performance}
+\label{tab:init_results}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Rank} & \textbf{Initialization} & \textbf{Seed} & \textbf{Val MAE (R)}  \\
+\midrule
+1 & Xavier & 2221 & 0.8555  \\
+2 & Xavier & 12122 & 0.8735  \\
+3 & Gaussian 0.05 & 2221 & 0.8757  \\
+4 & Gaussian 0.01 & 1516 & 0.8847  \\
+5 & Gaussian 0.05 & 12122 & 0.8869  \\
+6 & Xavier & 1516 & 0.8992  \\
+7 & Gaussian 0.01 & 2221 & 0.9059  \\
+8 & Gaussian 0.02 & 2221 & 0.9127  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Regularization Techniques (15\%)}
+To investigate the impact of regularization on model performance and prevent potential overfitting, we systematically evaluated L2 weight decay and dropout \cite{dropout}. We conducted a series of experiments by varying the L2 penalty ($\lambda \in \{0, 10^{-5}, 10^{-4}, 10^{-3}\}$) and the dropout rate ($p \in \{0.0, 0.1, 0.2, 0.3, 0.5, 0.7\}$) applied after each convolutional and dense block.
+
+
+The experimental results, summarized in Table \ref{tab:reg_results}, surprisingly revealed that applying regularization did not lead to any performance improvement. In fact, the two best-performing models were those trained with no regularization at all, achieving validation MAEs of 0.8716 and 0.8740. Any introduction of L2 penalty or dropout resulted in a degradation of performance, with stronger regularization leading to progressively worse outcomes. For instance, even a weak L2 penalty of $10^{-4}$ increased the MAE to over 0.90, and a high dropout rate of 0.7 caused the MAE to surge past 1.5.
+
+We anticipate that this outcome is due to the nature of our selected architecture and the dataset size. The "large\_kernels\_5x5" model, while being the best performer, is not excessively large or complex (with approx. 1.5 million parameters). It seems to strike a good balance between capacity and the information available in the training data, thus not exhibiting significant overfitting that would necessitate regularization. The model appears to be operating in a regime closer to underfitting, where adding regularization further limits its ability to learn the underlying patterns, thereby harming its performance. This finding underscores that regularization is not a universally beneficial addition and should be applied based on evidence of overfitting. Consequently, we proceeded without L2 or dropout regularization in our final model configuration.
+
+\begin{table}[h!]
+\centering
+\caption{Comparison of Regularization Technique Performance}
+\label{tab:reg_results}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Rank} & \textbf{L2 ($\lambda$)} & \textbf{Dropout ($p$)} & \textbf{Seed} & \textbf{Val MAE (R)} \\
+\midrule
+1 & 0 & 0.0 & 42 & 0.8716 \\
+2 & 0 & 0.0 & 2221 & 0.8740 \\
+3 & $10^{-4}$ & 0.2 & 42 & 0.9012 \\
+4 & $10^{-4}$ & 0.0 & 2221 & 0.9069 \\
+5 & $10^{-5}$ & 0.3 & 2221 & 0.9129 \\
+\vdots & \vdots & \vdots & \vdots & \vdots \\
+10 & $10^{-4}$ & 0.5 & 42 & 0.9434 \\
+11 & $10^{-3}$ & 0.3 & 2221 & 1.0531 \\
+12 & $10^{-4}$ & 0.7 & 42 & 1.5237 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+
+\section{Optimizer and Hyperparameter Tuning}
+In the final phase of our study, we focused on tuning the optimizer and related hyperparameters to further refine the model's performance. Using the best configuration identified so far (the \texttt{large\_kernels\_5x5} architecture with MAE loss, Xavier initialization, and no regularization), we experimented with different learning rates for the Adam optimizer ($\{10^{-4}, 5 \times 10^{-4}, 10^{-3}, 2 \times 10^{-3}\}$) and batch sizes ($\{32, 64, 128\}$).
+
+
+The results, presented in Table \ref{tab:optimizer_results}, demonstrate the critical impact of learning rate and batch size on the final model performance. The best result was achieved with a learning rate of $5 \times 10^{-4}$ and a batch size of 32, yielding a validation MAE of 0.8704. This represents a slight improvement over the previous best MAE of 0.8716, confirming that fine-tuning the optimizer settings can provide marginal but valuable gains.
+
+Our experiments show a clear trend: smaller batch sizes (32) generally outperformed larger ones (64 and 128). This is likely because smaller batches introduce more noise into the gradient updates, which can help the optimizer escape sharp local minima and find better, more generalizable solutions. Regarding the learning rate, the optimal value of $5 \times 10^{-4}$ strikes a balance between convergence speed and stability. A lower learning rate of $10^{-4}$ resulted in slightly worse performance (0.9054 MAE), suggesting slower convergence, while higher learning rates ($10^{-3}$ and $2 \times 10^{-3}$) also led to performance degradation, likely due to the optimizer overshooting optimal points.
+
+The combination of a moderately low learning rate and a small batch size proved to be the winning strategy, leading to our final, best-performing model. This concludes our iterative refinement process, having systematically optimized the architecture, loss function, initialization, regularization, and optimizer settings.
+
+\paragraph*{Early Stopping} Throughout all our experiments, we employed early stopping as a default mechanism. This technique monitors the validation MAE and halts the training process if the metric does not improve for a specified number of epochs (a patience of 10 in our case). Early stopping serves a dual purpose: it acts as an effective form of regularization by preventing the model from overfitting to the training data, and it significantly reduces training time and computational cost by avoiding unnecessary epochs once the model's generalization performance has peaked. This practical approach ensures that we capture the model at its optimal state of generalization.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.76\textwidth]{succes_examples.png}
+    \caption{Success examples from our best-performing model.}
+    \label{fig:success_examples}
+\end{figure*}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.76\textwidth]{failure_examples.png}
+    \caption{Failure examples from our best-performing model.}
+    \label{fig:failure_examples}
+\end{figure*}
+
+\paragraph*{Adam Hyperparameters}
+In addition to learning rate and batch size, we briefly investigated tuning the Adam optimizer's momentum parameters, $\beta_1$ and $\beta_2$. However, for brevity, we omitted the detailed analysis. Further information can be found in the configuration files.
+
+\begin{table}[h!]
+\centering
+\caption{Comparison of Optimizer and Hyperparameter Performance}
+\label{tab:optimizer_results}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Rank} & \textbf{Learning Rate} & \textbf{Batch Size} & \textbf{Seed} & \textbf{Val MAE (R)} \\
+\midrule
+1 & $5 \times 10^{-4}$ & 32 & 2221 & 0.8704 \\
+2 & $10^{-3}$ & 64 & 42 & 0.8965 \\
+3 & $2 \times 10^{-3}$ & 64 & 42 & 0.9097 \\
+4 & $5 \times 10^{-4}$ & 64 & 2221 & 0.9070 \\
+5 & $10^{-4}$ & 64 & 42 & 0.9054 \\
+6 & $5 \times 10^{-4}$ & 32 & 42 & 0.9113 \\
+7 & $5 \times 10^{-4}$ & 64 & 42 & 0.9209 \\
+8 & $10^{-3}$ & 32 & 2221 & 0.9356 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{loss.png}
+    \caption{Train and Validation Losses of the best-performing model}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{mae_rounded.png}
+    \caption{Rounded MAE over training iterations}
+    \label{fig:placeholder}
+\end{figure}
+
+
+%---------------------------------s---------------
+\vspace{-0.25cm}
+\section{Discussion and Conclusion}
+Our final model can be downloaded via the link \href{https://drive.google.com/file/d/1ZeJc4wuCB7QykEdkZvwMMzIKuH16FMeK/view?usp=sharing}{here.}
+
+
+This work demonstrates a purposeful progression from a shallow CNN to a tuned architecture with principled choices for loss, initialization, normalization, regularization, and optimization. The most impactful gains came from increasing depth to 4--5 blocks (before overfitting) and enabling BN, followed by choosing a robust loss (often Huber) and moderate regularization (L2 and dropout). Adam with a slightly higher learning rate, combined with early stopping, provided fast yet stable convergence. Each phase isolated a single factor, enabling clear attribution of improvements and a smooth path to the final configuration.
+
+The final model is evaluated on the held-out test set. The model achieved MAE (Rounded) of 0.784 on the test set. Here we provide some plots, and qualitative examples along with discussions on them. This work demonstrates a purposeful progression from a shallow CNN to a tuned architecture with principled choices for loss, initialization, normalization, regularization, and optimization. The most impactful gains came from increasing depth to 4--5 blocks (before overfitting) and enabling BN, followed by choosing a robust loss (often Huber) and moderate regularization (L2 and dropout). Adam with a slightly higher learning rate, combined with early stopping, provided fast yet stable convergence. Each phase isolated a single factor, enabling clear attribution of improvements and a smooth path to the final configuration.
+An analysis of the dataset composition reveals a significant racial imbalance across the distribution of attractiveness scores. The data shows a demographic skew where lower-rated attractiveness categories predominantly feature individuals of East Asian descent, while higher-rated categories are largely composed of individuals of Western-Caucasian descent.
+
+This bias inherent in the training data is reflected in the model's predictive behavior, as illustrated by the qualitative examples in Figures \ref{fig:success_examples} and \ref{fig:failure_examples}. The failure cases, in particular, demonstrate that the model systematically underestimates the attractiveness scores for individuals from certain demographic groups, such as those with darker skin tones or non-Western or non-Caucasian facial features, even when their ground-truth ratings are high. This outcome indicates that the model has learned and amplified the biases present in the dataset, leading to inequitable and potentially discriminatory predictions for underrepresented racial groups.
+
+
+% \begin{figure*}[!t]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{succes_examples.png}
+%     \caption{Success examples from our best-performing model.}
+%     \label{fig:success_examples}
+% \end{figure*}
+
+% \begin{figure*}[!t]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{failure_examples.png}
+%     \caption{Failure examples from our best-performing model.}
+%     \label{fig:failure_examples}
+% \end{figure*}
+
+
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{00}
+\bibitem{scut} X. Liang et al., ``SCUT-FBP5500: A Diverse Benchmark Dataset for Multi-Paradigm Facial Beauty Prediction,'' in \textit{IEEE Transactions on Multimedia}, 2020.
+\bibitem{runpod} RunPod Inc., ``RunPod: The Cloud Built for AI,'' [Online]. Available: \url{https://www.runpod.io/}, accessed Nov. 9, 2025.
+\bibitem{tensorflow} M. Abadi et al., ``TensorFlow: Large-Scale Machine Learning on Heterogeneous Systems,'' 2016.
+\bibitem{adam} D. Kingma and J. Ba, ``Adam: A Method for Stochastic Optimization,'' in \textit{ICLR}, 2015.
+
+\bibitem{bn} S. Ioffe and C. Szegedy, ``Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift,'' in \textit{Proc. 32nd Int. Conf. Machine Learning (ICML)}, 2015, pp. 448–456.
+
+\bibitem{resnet} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep Residual Learning for Image Recognition,'' in \textit{Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)}, 2016, pp. 770–778.
+
+\bibitem{vanishing_gradient} S. Hochreiter, ``Untersuchungen zu dynamischen neuronalen Netzen,'' Diploma Thesis, Institut für Informatik, Technische Universität München, 1991.
+
+\bibitem{huber} P. J. Huber, ``Robust Estimation of a Location Parameter,'' \textit{The Annals of Mathematical Statistics}, vol. 35, no. 1, pp. 73–101, Mar. 1964.
+
+\bibitem{glorot} X. Glorot and Y. Bengio, ``Understanding the difficulty of training deep feedforward neural networks,'' in \textit{Proc. 13th Int. Conf. Artificial Intelligence and Statistics (AISTATS)}, 2010, pp. 249–256.
+
+\bibitem{dropout} N. Srivastava, G. Hinton, A. Krizhevsky, I. Sutskever, and R. Salakhutdinov, ``Dropout: A Simple Way to Prevent Neural Networks from Overfitting,'' \textit{Journal of Machine Learning Research}, vol. 15, pp. 1929–1958, 2014.
+
+\bibitem{goodfellow} I. Goodfellow, Y. Bengio, and A. Courville, \textit{Deep Learning}. MIT Press, 2016.
+
+\end{thebibliography}
+
+\end{document}

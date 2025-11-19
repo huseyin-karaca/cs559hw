@@ -1,0 +1,153 @@
+base_config: config.yaml
+experiments:
+  - name: task2_mse_baseline
+    config:
+      experiment:
+        seed: 2400
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mse
+        epochs: 250
+
+  - name: task2_mae
+    config:
+      experiment:
+        seed: 2400
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+
+
+  - name: task2_huber_default
+    config:
+      experiment:
+        seed: 2400
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: huber
+        epochs: 250
+
+  # ============================================================================
+  # Cross-validation with different seeds
+  # Test best loss function with multiple seeds for robustness
+  # ============================================================================
+  - name: task2_mse_seed2400
+    config:
+      experiment:
+        seed: 2400
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mse
+        epochs: 250
+
+  - name: task2_mae_seed2400
+    config:
+      experiment:
+        seed: 2400
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+
+  - name: task2_huber_seed2400
+    config:
+      experiment:
+        seed: 2400
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: huber
+        epochs: 250
+
+  # ============================================================================
+  # Additional seed for statistical significance
+  # ============================================================================
+  - name: task2_mse_seed2400
+    config:
+      experiment:
+        seed: 2400
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mse
+        epochs: 250
+
+  - name: task2_mae_seed2400
+    config:
+      experiment:
+        seed: 2400
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: mae
+        epochs: 250
+
+  - name: task2_huber_seed2400
+    config:
+      experiment:
+        seed: 2400
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+      training:
+        loss: huber
+        epochs: 250

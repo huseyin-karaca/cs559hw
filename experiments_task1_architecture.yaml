@@ -1,0 +1,322 @@
+base_config: config.yaml
+
+experiments:
+  - name: baseline_3conv
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+          dense_units: [128, 64]
+          
+  - name: shallow_2conv_wide
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+          dense_units: [256, 128]
+
+  - name: shallow_2conv_narrow
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+          dense_units: [128, 64]
+
+  - name: deep_4conv_standard
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+            - {filters: 256, kernel_size: 3, pool: 2}
+          dense_units: [256, 128]
+
+  - name: deep_4conv_gradual
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 16, kernel_size: 3, pool: 2}
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+          dense_units: [128, 64]
+
+  - name: verydeep_5conv
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+            - {filters: 256, kernel_size: 3, pool: 2}
+            - {filters: 512, kernel_size: 3, pool: 2}
+          dense_units: [512, 256]
+
+  - name: verydeep_5conv_compact
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 16, kernel_size: 3, pool: 2}
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+            - {filters: 256, kernel_size: 3, pool: 2}
+          dense_units: [256, 128]
+
+  - name: aggressive_doubling
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 16, kernel_size: 3, pool: 2}
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+            - {filters: 256, kernel_size: 3, pool: 2}
+            - {filters: 512, kernel_size: 3, pool: 2}
+          dense_units: [512, 256, 128]
+
+  - name: constant_filters
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+          dense_units: [128, 64]
+
+  - name: pyramid_wide_to_narrow
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 128, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 32, kernel_size: 3, pool: 2}
+          dense_units: [64, 32]
+
+  - name: large_kernels_5x5
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 5, pool: 2}
+            - {filters: 96, kernel_size: 5, pool: 2}
+            - {filters: 144, kernel_size: 5, pool: 2}
+          dense_units: [512, 256]
+
+  - name: mixed_kernels
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 32, kernel_size: 5, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+            - {filters: 256, kernel_size: 3, pool: 2}
+          dense_units: [256, 128]
+
+  - name: small_kernels_inception_style
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+            - {filters: 256, kernel_size: 3, pool: 2}
+            - {filters: 512, kernel_size: 3, pool: 2}
+          dense_units: [512, 256]
+
+  - name: single_dense_layer
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+          dense_units: [256]
+
+  - name: three_dense_layers
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+          dense_units: [256, 128, 64]
+
+  - name: wide_dense_layers
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+          dense_units: [512, 256]
+
+  - name: narrow_dense_layers
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+          dense_units: [64, 32]
+
+  - name: balanced_medium
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+            - {filters: 256, kernel_size: 3, pool: 2}
+          dense_units: [256, 128, 64]
+
+  - name: balanced_deep
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+            - {filters: 256, kernel_size: 3, pool: 2}
+            - {filters: 512, kernel_size: 3, pool: 2}
+          dense_units: [512, 256, 128]
+
+  - name: vgg_style_repeated
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+            - {filters: 256, kernel_size: 3, pool: 2}
+          dense_units: [512, 256]
+
+  - name: resnet_inspired
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+            - {filters: 128, kernel_size: 3, pool: 2}
+          dense_units: [256, 128]
+
+  - name: compact_efficient
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 24, kernel_size: 3, pool: 2}
+            - {filters: 48, kernel_size: 3, pool: 2}
+            - {filters: 96, kernel_size: 3, pool: 2}
+            - {filters: 192, kernel_size: 3, pool: 2}
+          dense_units: [192, 96]
+
+  - name: ultra_compact
+    config:
+      experiment:
+        seed: 42
+      model:
+        architecture:
+          activation: relu
+          conv_blocks:
+            - {filters: 16, kernel_size: 3, pool: 2}
+            - {filters: 32, kernel_size: 3, pool: 2}
+            - {filters: 64, kernel_size: 3, pool: 2}
+          dense_units: [64]
